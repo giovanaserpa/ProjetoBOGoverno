@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel de dados — Área restrita</title>
+<title>Painel de dados — Portal de Custos e Transparência</title>
 <meta name="description" content="Painel de administração: situação de cada conjunto de dados publicado no portal. Protótipo.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -14,7 +14,7 @@
 <header class="adm-topo">
   <div class="adm-topo__inner">
     <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
-    <span class="adm-topo__tag">Área restrita</span>
+    <span class="adm-topo__tag">Painel</span>
     <p class="adm-topo__user">
       <span>servidor@sefaz.pe.gov.br</span>
       <a href="admin.html">Sair</a>
@@ -45,14 +45,14 @@
       <a class="botao" href="admin-enviar.html">Enviar nova base</a>
     </div>
 
-    <table class="adm-tabela">
+    <div class="tabela-rolavel"><table class="adm-tabela">
       <thead>
         <tr>
           <th scope="col">Conjunto</th>
           <th scope="col">Onde aparece</th>
           <th scope="col">Extração</th>
           <th scope="col">Situação</th>
-          <th scope="col"><span class="sr-only">Ações</span></th>
+          <th scope="col">Ações</th>
         </tr>
       </thead>
       <tbody>
@@ -61,66 +61,66 @@
           <td>Início, Geral e as cinco áreas</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Despesa por função</strong><em>24 funções · bate com o total por órgão</em></td>
           <td>Faixa de áreas da página inicial</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Credores</strong><em>30.649 credores · concentração 80,3%</em></td>
           <td>Consulta “Despesa por credor”</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Receita</strong><em>Prevista e arrecadada</em></td>
           <td>Trilha da despesa, na inicial</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Transferências a municípios</strong><em>185 municípios</em></td>
           <td>Os dois rankings da inicial</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Série histórica</strong><em>2008 a 2026, por área</em></td>
           <td>Gráfico de evolução de cada área</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Contratos vigentes</strong><em>Consulta aberta no modal</em></td>
           <td>Consulta “Contratos”</td>
           <td>24/11/2026</td>
           <td><span class="selo selo--ok">Publicado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>População por município</strong><em>IBGE · Censo 2022 · 9.058.931 habitantes</em></td>
           <td>Todo custo por habitante</td>
           <td>Censo 2022</td>
           <td><span class="selo selo--atencao">Fonte externa</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
         <tr>
           <td><strong>Matrículas e escolas da rede estadual</strong><em>≈ 500.000 alunos · 1.082 unidades</em></td>
           <td>Custo por aluno e por escola</td>
           <td>Censo Escolar 2025</td>
           <td><span class="selo selo--velho">Aproximado</span></td>
-          <td class="acoes"><a href="admin-enviar.html">Substituir</a><a href="#">Histórico</a></td>
+          <td class="acoes"><a href="admin-enviar.html">Substituir</a></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <p class="campo__dica" style="margin-top:var(--s4)">
       Os dois conjuntos marcados em vermelho e âmbar são os que seguram a qualidade do

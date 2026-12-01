@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Área restrita — Portal de Custos e Transparência</title>
-<meta name="description" content="Tela de acesso da área de administração do portal. Protótipo: não autentica.">
+<title>Login — Portal de Custos e Transparência</title>
+<meta name="description" content="Entrada da área de administração do portal, exclusiva para administradores do sistema.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/admin.css">
@@ -14,7 +14,7 @@
 <header class="adm-topo">
   <div class="adm-topo__inner">
     <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
-    <span class="adm-topo__tag">Área restrita</span>
+    <span class="adm-topo__tag">Login</span>
   </div>
 </header>
 
@@ -22,8 +22,10 @@
   <div class="adm-wrap">
 
     <form class="adm-login" action="admin-painel.html" method="get">
-      <h1>Entrar na área restrita</h1>
-      <p>Acesso para servidores autorizados a publicar dados no portal.</p>
+      <h1>Entrar</h1>
+      <p>Esta área é exclusiva para administradores do sistema — os servidores
+      responsáveis por atualizar as bases e acompanhar os painéis internos.
+      Para consultar despesas e custos, use o portal público.</p>
 
       <div class="campo">
         <label for="usuario">E-mail institucional</label>
@@ -33,7 +35,7 @@
       <div class="campo">
         <label for="senha">Senha</label>
         <input type="password" id="senha" name="senha" autocomplete="current-password">
-        <p class="campo__dica"><a href="#">Esqueci minha senha</a></p>
+        <p class="campo__dica">Esqueceu a senha? Procure o administrador do sistema.</p>
       </div>
 
       <button type="submit" class="botao botao--largo">Entrar</button>

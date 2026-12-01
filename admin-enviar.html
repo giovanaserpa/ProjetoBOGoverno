@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Enviar nova base — Área restrita</title>
+<title>Enviar nova base — Portal de Custos e Transparência</title>
 <meta name="description" content="Tela de envio e conferência de uma nova extração do E-Fisco. Protótipo.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -14,7 +14,7 @@
 <header class="adm-topo">
   <div class="adm-topo__inner">
     <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
-    <span class="adm-topo__tag">Área restrita</span>
+    <span class="adm-topo__tag">Painel</span>
     <p class="adm-topo__user">
       <span>servidor@sefaz.pe.gov.br</span>
       <a href="admin.html">Sair</a>
@@ -90,7 +90,7 @@
       </ul>
 
       <h2 style="margin-top:var(--s5)">Prévia das cinco primeiras linhas</h2>
-      <table class="adm-tabela">
+      <div class="tabela-rolavel"><table class="adm-tabela">
         <thead>
           <tr><th scope="col">Órgão</th><th scope="col">Empenhada</th><th scope="col">Liquidada</th><th scope="col">Paga</th></tr>
         </thead>
@@ -101,11 +101,10 @@
           <tr><td>IASSEPE</td><td>R$ 1.044.219.886,40</td><td>R$ 942.508.771,33</td><td>R$ 930.117.449,08</td></tr>
           <tr><td>SEAP</td><td>R$ 612.004.118,55</td><td>R$ 540.311.902,74</td><td>R$ 528.900.441,16</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <div class="adm-acoes">
         <button type="button" class="botao" disabled style="opacity:.55;cursor:not-allowed">Publicar</button>
-        <button type="button" class="botao botao--vazio">Salvar como rascunho</button>
         <a class="botao botao--perigo" href="admin-painel.html">Cancelar</a>
       </div>
       <p class="campo__dica" style="margin-top:var(--s3)">

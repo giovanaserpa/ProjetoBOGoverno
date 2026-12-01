@@ -28,10 +28,15 @@
   --navy-700:#0C4E84;
   --navy-500:#1E73BE;
   --navy-300:#8FB4D9;
-  --azul-acao:#1E73BE;
+  /* escurecido: o #1E73BE dava 4,30:1 sobre o fundo da página
+     (#EEEFF3) e reprovava em texto comum. Agora 5,36 sobre o
+     fundo, 6,16 sobre branco e 4,62 sobre o cinza do ladrilho. */
+  --azul-acao:#1A64A5;
   --gold-500:#EDA14C;
   --green-600:#4A735F;
-  --red-600:#C05B4C;
+  /* 4,34:1 sobre branco reprovava por pouco; este dá 5,75
+     sobre branco e 5,00 sobre o fundo da página. */
+  --red-600:#A8483B;
 
   --bg:#EEEFF3;
   --surface:#FFFFFF;
@@ -648,7 +653,10 @@ button.card__link{
 .comparador select:hover{ border-color:var(--sector); }
 .comparador button{
   padding:10px var(--s5);
-  background:var(--sector);
+  /* era var(--sector): branco sobre ele dava 3,05:1 na saúde e
+     2,14:1 na cultura. A variante de texto do setor passa de 6:1
+     em todos os seis. */
+  background:var(--sector-texto);
   color:#fff;
   border:0;
   border-radius:var(--radius);
@@ -1102,13 +1110,11 @@ button.card__link{
 .faixa__area[href]:hover,
 .faixa__area[href]:focus-visible{ filter:brightness(1.12); }
 .faixa__area--outras{ background:var(--navy-300); color:var(--navy-900); }
-.faixa__area--outras .faixa__share{ color:rgba(20,30,60,.82); }
 /* Saúde e Cultura não alcançam 4,5:1 com texto branco.
-   Nessas duas o texto vai escuro, que mede 4,30 e 6,13. */
+   Nessas duas o texto vai escuro. */
 .faixa__area[data-area="saude"],
 .faixa__area[data-area="cultura"]{ color:#1B2030; }
-.faixa__area[data-area="saude"] .faixa__share,
-.faixa__area[data-area="cultura"] .faixa__share{ color:rgba(27,32,48,.8); }
+/* A cor da porcentagem é tratada na regra .faixa__share abaixo. */
 
 .faixa__nome{
   font-size:var(--fs-sm);
@@ -1129,7 +1135,13 @@ button.card__link{
 .faixa__share{
   font-size:var(--fs-xs);
   font-variant-numeric:tabular-nums;
-  color:rgba(255,255,255,.75);
+  /* era rgba(255,255,255,.75) para todas as faixas. Contra o
+     fundo de cada uma isso dava 3,05 na saúde, 2,14 na cultura e
+     2,17 em "outras" — reprovava em três das sete. Herdando a cor
+     da faixa, a porcentagem fica com o mesmo contraste do nome,
+     que é 4,94 na pior delas. O tamanho menor já a distingue do
+     valor, sem precisar de transparência. */
+  color:inherit;
 }
 /* fatias estreitas escondem o detalhe e mantêm só o nome */
 .faixa__area--fina .faixa__valor,
@@ -1993,7 +2005,12 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   appearance:none;
   background:none;
   border:0;
-  padding:0;
+  /* são botões soltos, não links dentro de frase: precisam de
+     24px de altura por si (WCAG 2.5.8). Tinham 20 e 21px. */
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:2px 0;
   font:inherit;
   color:var(--azul-acao);
   font-weight:600;
@@ -3057,8 +3074,11 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
 
 /* despesa: o azul do portal, porque é o que já existe lá.
    custo: o verde, porque é o que este projeto acrescenta. */
-.porta--despesa{ --porta-cor:var(--navy-500); }
-.porta--custo{   --porta-cor:var(--green-600); }
+/* --porta-cor pinta a borda (basta 3:1) e --porta-cor-txt pinta
+   o texto (precisa de 4,5:1). O navy-500 dava 4,30 sobre o fundo
+   da página e reprovava como texto; o verde passa nos dois usos. */
+.porta--despesa{ --porta-cor:var(--navy-500); --porta-cor-txt:var(--azul-acao); }
+.porta--custo{   --porta-cor:var(--green-600); --porta-cor-txt:var(--green-600); }
 
 .porta__tag{
   align-self:flex-start;
@@ -3066,7 +3086,7 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   font-weight:700;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--porta-cor);
+  color:var(--porta-cor-txt, var(--porta-cor));
   border:1px solid currentColor;
   border-radius:999px;
   padding:2px 10px;
@@ -3084,7 +3104,7 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   font-weight:700;
   letter-spacing:-.02em;
   line-height:1.05;
-  color:var(--porta-cor);
+  color:var(--porta-cor-txt, var(--porta-cor));
   font-variant-numeric:tabular-nums;
 }
 .porta__un{
@@ -3103,7 +3123,7 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   padding-top:var(--s3);
   font-size:var(--fs-sm);
   font-weight:600;
-  color:var(--porta-cor);
+  color:var(--porta-cor-txt, var(--porta-cor));
 }
 .porta:hover .porta__ir{ text-decoration:underline; }
 
@@ -3145,7 +3165,7 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   scroll-margin-top:72px;   /* o menu é fixo; sem isso a âncora
                                para debaixo dele */
 }
-.trilha--despesa{ --trilha-cor:var(--navy-500); }
+.trilha--despesa{ --trilha-cor:var(--navy-500); --trilha-cor-txt:var(--azul-acao); }
 .trilha--custo{   --trilha-cor:var(--green-600); }
 
 .trilha__tag{
@@ -3154,8 +3174,10 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   font-weight:700;
   letter-spacing:.06em;
   text-transform:uppercase;
-  color:var(--trilha-cor);
-  border:1px solid currentColor;
+  /* o texto precisa de 4,5:1: --trilha-cor serve à borda
+     (3:1 basta), mas como texto o navy-500 dava 4,30. */
+  color:var(--trilha-cor-txt, var(--trilha-cor));
+  border:1px solid var(--trilha-cor);
   border-radius:999px;
   padding:2px 10px;
   margin-bottom:var(--s3);
@@ -3366,7 +3388,7 @@ body[data-modo="custo"] .troca-modo:hover{ background:#fff; color:var(--navy-800
   padding:2px 8px;
   flex:none;
 }
-.rank-sub__tag--despesa{ color:var(--navy-500); }
+.rank-sub__tag--despesa{ color:var(--azul-acao); }
 .rank-sub__tag--custo{   color:var(--green-600); }
 
 @media (max-width:860px){
@@ -3428,3 +3450,85 @@ body[data-modo="custo"] .section-band__modo{ color:#AFBDD6; }
   /* em tela larga cabe na mesma linha do nome */
   .section-band__modo{ display:inline; margin-left:var(--s3); margin-top:0; }
 }
+
+/* ===========================================================
+   Páginas de serviço: mapa do site, fontes e acessibilidade
+   =========================================================== */
+.lista-mapa{ list-style:none; margin:0; padding:0; }
+.lista-mapa li{
+  padding:14px 0; border-bottom:1px solid var(--line);
+}
+/* o link precisa ter 24px de altura por si (WCAG 2.5.8) */
+.lista-mapa li > a{ padding:3px 0; }
+.lista-mapa li:last-child{ border-bottom:0; }
+.lista-mapa li > a,
+.lista-mapa li > b{
+  display:block; font-size:var(--fs-body); font-weight:600; color:var(--navy-700);
+}
+.lista-mapa li > b{ color:var(--text); }
+.lista-mapa .pequeno{
+  display:block; font-size:var(--fs-sm); color:var(--text-muted); margin-top:2px;
+  max-width:72ch;
+}
+
+.mapa-colunas{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:var(--s5); margin-top:var(--s4);
+}
+.mapa-colunas h3{ font-size:var(--fs-sm); text-transform:uppercase; letter-spacing:.07em;
+  color:var(--text-muted); margin:0 0 var(--s2); }
+.mapa-colunas ul{ margin:0; padding-left:20px; font-size:var(--fs-body); }
+.mapa-colunas li{ margin:4px 0; }
+
+.tabela-rolavel{ overflow-x:auto; }
+.tabela-fontes{
+  width:100%; border-collapse:collapse; font-size:var(--fs-sm);
+}
+.tabela-fontes th{
+  text-align:left; padding:9px 12px;
+  background:var(--surface-sunken);
+  border-bottom:2px solid var(--line-strong);
+  font-size:var(--fs-xs); letter-spacing:.07em; text-transform:uppercase;
+  color:var(--text-muted);
+}
+.tabela-fontes td{ padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+.tabela-fontes tr:last-child td{ border-bottom:0; }
+.tabela-fontes kbd{
+  font-family:ui-monospace,monospace; font-size:.9em;
+  background:var(--surface-sunken); border:1px solid var(--line-strong);
+  border-bottom-width:2px; border-radius:4px; padding:1px 6px;
+}
+
+.selo-dado{
+  display:inline-block; font-size:var(--fs-xs); font-weight:700;
+  padding:1px 8px; border-radius:10px; border:1px solid currentColor;
+  margin-left:var(--s2); vertical-align:1px;
+}
+/* medidos: verde 5,37:1 e âmbar 6,13:1 sobre branco */
+.selo-dado--firme{ color:var(--green-600); }
+.selo-dado--aprox{ color:var(--txt-cultura); }
+
+.lista-denominador,
+.lista-lacuna{ list-style:none; margin:var(--s3) 0 0; padding:0; }
+.lista-denominador li,
+.lista-lacuna li{
+  padding:11px 0 11px 16px; border-left:3px solid var(--line-strong);
+  margin-bottom:var(--s2); background:var(--surface-sunken);
+  font-size:var(--fs-body);
+}
+.lista-denominador li b,
+.lista-lacuna li b{ color:var(--text); }
+.lista-denominador .pequeno,
+.lista-lacuna .pequeno{
+  display:block; font-size:var(--fs-sm); color:var(--text-muted); margin-top:3px;
+}
+.lista-lacuna li{ border-left-color:var(--txt-cultura); }
+
+.botao-link{
+  display:inline-flex; align-items:center; gap:var(--s2);
+  background:var(--navy-700); color:#fff;        /* 8,61:1 */
+  border-radius:var(--radius-sm); padding:10px 20px;
+  font-size:var(--fs-body); font-weight:600; text-decoration:none;
+}
+.botao-link:hover{ background:var(--navy-800); color:#fff; text-decoration:none; }
+.botao-link:focus-visible{ outline:3px solid var(--navy-500); outline-offset:2px; }

@@ -1,5 +1,5 @@
 /* ===========================================================
-   Área restrita — navegação, exportação e painéis internos
+   Login e painel — navegação, exportação e painéis internos
    -----------------------------------------------------------
    O que aqui é de VERDADE e o que é tela:
 
@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  /* ---------- abas da área restrita ---------- */
+  /* ---------- abas do painel ---------- */
 
   var ABAS = [
     { href: "admin-painel.html",     rotulo: "Conjuntos de dados" },
@@ -30,7 +30,7 @@
     if (!slot) return;
     var atual = location.pathname.split("/").pop() || "admin-painel.html";
     slot.innerHTML =
-      '<nav class="adm-abas" aria-label="Seções da área restrita">' +
+      '<nav class="adm-abas" aria-label="Seções do painel">' +
         '<div class="adm-wrap"><ul>' +
         ABAS.map(function (a) {
           var on = a.href === atual;
@@ -205,12 +205,12 @@
     var hoje = new Date().toISOString().slice(0, 10);
 
     slot.innerHTML =
-      '<table class="adm-tabela">' +
+      '<div class="tabela-rolavel"><table class="adm-tabela">' +
         "<thead><tr>" +
           '<th scope="col">Conjunto</th>' +
           '<th scope="col">Registros</th>' +
           '<th scope="col">Extração</th>' +
-          '<th scope="col"><span class="sr-only">Baixar</span></th>' +
+          '<th scope="col">Baixar</th>' +
         "</tr></thead><tbody>" +
         Object.keys(CONJUNTOS).map(function (k) {
           var c = CONJUNTOS[k];
@@ -223,7 +223,7 @@
               '<a href="#" data-exportar="' + k + '" data-formato="json">JSON</a>' +
             "</td></tr>";
         }).join("") +
-      "</tbody></table>" +
+      "</tbody></table></div>" +
 
       '<div class="adm-acoes">' +
         '<button type="button" class="botao" data-exportar="__tudo" data-formato="json">Baixar tudo em um JSON</button>' +
@@ -383,14 +383,14 @@
 
     /* 5 — lacunas */
     var lac = '<section class="adm-bloco"><h2>Lacunas que seguram o custo</h2>' +
-      '<table class="adm-tabela"><thead><tr>' +
+      '<div class="tabela-rolavel"><table class="adm-tabela"><thead><tr>' +
         '<th scope="col">Serviço</th><th scope="col">O que falta</th><th scope="col">Onde</th>' +
       "</tr></thead><tbody>" +
       D.custos.lacunas.map(function (x) {
         return "<tr><td><strong>" + x.servico + "</strong></td><td>" + x.falta +
           "</td><td><em>" + (x.orgao || "—") + "</em></td></tr>";
       }).join("") +
-      "</tbody></table></section>";
+      "</tbody></table></div></section>";
 
     slot.innerHTML = exec + saude + conc + pArea + lac;
   }

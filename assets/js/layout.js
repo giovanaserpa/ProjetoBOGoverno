@@ -72,13 +72,13 @@
           '<ul class="servico__links">' + atalhos + "</ul>" +
           '<p class="servico__selo"><span class="servico__ponto" aria-hidden="true"></span>' +
             "Dados de " + DADOS.execucao.consultaEm + "</p>" +
-          // porta da área restrita, no mesmo canto em que o portal
+          // porta do login, no mesmo canto em que o portal
           // oficial põe os serviços. Fica discreta de propósito:
           // é para quem publica, não para quem consulta.
           '<a class="servico__restrito" href="admin.html">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
               '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
-            "Área restrita</a>" +
+            "Login</a>" +
         "</div>" +
       "</div>" +
 
@@ -279,7 +279,7 @@
                 '<em>Acesso à Informação</em></a></li>' +
               '<li><a href="https://legis.alepe.pe.gov.br" target="_blank" rel="noopener">' +
                 "Lei Estadual 14.804/2012<em>LAI em Pernambuco</em></a></li>" +
-              '<li><a href="#">NBC TSP 34<em>custos no setor público</em></a></li>' +
+              '<li><a href="https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53843_1696024/NBCTSP34.pdf" target="_blank" rel="noopener">NBC TSP 34<em>custos no setor público</em></a></li>' +
             "</ul>" +
           "</section>" +
 
@@ -322,9 +322,9 @@
               "(E-Fisco/SEFAZ) e do IBGE · consulta em " + e.consultaEm + "</p>" +
             '<p class="base-aviso">Não é um site oficial do Governo do Estado de Pernambuco.</p>' +
             '<nav class="base-links" aria-label="Rodapé">' +
-              '<a href="#conteudo">Acessibilidade</a>' +
-              '<a href="index.html">Mapa do site</a>' +
-              '<a href="#rodape-dados">Fontes dos dados</a>' +
+              '<a href="acessibilidade.html">Acessibilidade</a>' +
+              '<a href="mapa-do-site.html">Mapa do site</a>' +
+              '<a href="fontes.html">Fontes dos dados</a>' +
             "</nav>" +
           "</div>" +
         "</div>" +
