@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área restrita — Portal de Custos e Transparência</title>
+<meta name="description" content="Tela de acesso da área de administração do portal. Protótipo: não autentica.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body data-admin>
+
+<header class="adm-topo">
+  <div class="adm-topo__inner">
+    <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
+    <span class="adm-topo__tag">Área restrita</span>
+  </div>
+</header>
+
+<main class="adm-main" id="conteudo">
+  <div class="adm-wrap">
+
+    <form class="adm-login" action="admin-painel.html" method="get">
+      <h1>Entrar na área restrita</h1>
+      <p>Acesso para servidores autorizados a publicar dados no portal.</p>
+
+      <div class="campo">
+        <label for="usuario">E-mail institucional</label>
+        <input type="email" id="usuario" name="usuario" autocomplete="username" placeholder="nome@sefaz.pe.gov.br">
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" autocomplete="current-password">
+        <p class="campo__dica"><a href="#">Esqueci minha senha</a></p>
+      </div>
+
+      <button type="submit" class="botao botao--largo">Entrar</button>
+
+      <p class="adm-login__rodape"><a href="index.html">Voltar ao portal público</a></p>
+    </form>
+
+  </div>
+</main>
+
+<footer class="adm-rodape">
+  <div class="adm-wrap">
+    <span>Portal de Custos e Transparência de Pernambuco</span>
+    <span>Dados: E-Fisco / SEFAZ-PE · IBGE · INEP</span>
+    <span><a href="index.html">Portal público</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -33,9 +33,13 @@
   --green-600:#4A735F;
   --red-600:#C05B4C;
 
-  --bg:#EDEFF3;
+  --bg:#EEEFF3;
   --surface:#FFFFFF;
   --surface-sunken:#F6F7FA;
+  /* o cinza dos ladrilhos de consulta do portal oficial, medido
+     na página inicial dele: #DDDEE2 de fundo com fio mais claro */
+  --tile:#DEDFE3;
+  --tile-linha:#CFD1D8;
   --line:#D8DDE6;
   --line-strong:#BCC4D1;
   --text:#2B3040;
@@ -58,11 +62,17 @@
      branco. Três das cores do portal oficial reprovam em
      contraste (Cultura 2,14:1 e Saúde 3,05:1), então o tom de
      preenchimento nunca é usado em texto pequeno. */
-  --txt-educacao:#1E73BE;
-  --txt-saude:#B65B4E;
+  /* Escurecidas mais um passo em novembro: agora precisam passar
+     4,5:1 não só sobre branco, mas também sobre o cinza do
+     cartão (#DEDFE3), que é o fundo que o portal oficial usa.
+     Medido: educação 4,62 · saúde 4,66 · cultura 4,60 ·
+     segurança 4,63 sobre o cartão; todas acima de 6:1 contra
+     branco, o que também garante o ícone branco dentro do disco. */
+  --txt-educacao:#1A64A5;
+  --txt-saude:#984A3F;
   --txt-politica:#4A485F;
-  --txt-cultura:#9A6931;
-  --txt-seguranca:#4A735F;
+  --txt-cultura:#83592A;
+  --txt-seguranca:#446957;
 
   /* destaque da área atual — sobrescrito por body[data-sector] */
   --sector:var(--navy-800);
@@ -1246,17 +1256,19 @@ button.card__link{
 }
 .secao__disco{
   flex:none;
-  width:40px; height:40px;
+  width:48px; height:48px;
   display:grid;
   place-items:center;
   border-radius:50%;
-  background:var(--sector);
+  /* disco e rótulo na mesma cor, como no portal oficial — e na
+     variante escurecida, para o ícone branco passar 6:1 */
+  background:var(--sector-texto);
   color:#fff;
 }
 .secao__rotulo{
-  font-size:1.18rem;
+  font-size:1.4rem;
   font-weight:600;
-  letter-spacing:.02em;
+  letter-spacing:.045em;
   text-transform:uppercase;
   color:var(--sector-texto);
   margin:0;
@@ -1279,35 +1291,37 @@ button.card__link{
   text-align:center;
   padding:var(--s5) var(--s4);
   height:100%;
-  background:var(--surface);
-  border:1px solid var(--line);
+  /* ladrilho cinza chapado, sem sombra: é assim que o portal
+     oficial desenha as consultas. A separação do fundo vem do
+     fio, não de elevação. */
+  background:var(--tile);
+  border:1px solid var(--tile-linha);
   border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  transition:transform .15s var(--ease), box-shadow .15s var(--ease);
+  transition:background-color .15s var(--ease), border-color .15s var(--ease);
 }
 .cartao:hover,
 .cartao:focus-visible{
-  transform:translateY(-3px);
-  box-shadow:var(--shadow-raised);
+  background:var(--surface);
+  border-color:var(--cor, var(--sector-texto));
 }
 .cartao__icone{
-  width:62px; height:62px;
+  width:72px; height:72px;
   display:grid;
   place-items:center;
   border-radius:50%;
-  background:var(--cor, var(--sector));
+  background:var(--cor, var(--sector-texto));
   color:#fff;
 }
 .cartao__rotulo{
   font-size:var(--fs-sm);
   font-weight:600;
-  line-height:1.3;
-  letter-spacing:.02em;
+  line-height:1.35;
+  letter-spacing:.04em;
   text-transform:uppercase;
-  color:var(--cor-texto, var(--sector-texto));
+  color:var(--cor, var(--sector-texto));
 }
-.cartao--todas .cartao__icone{ background:var(--navy-300); color:var(--navy-900); }
-.cartao--todas .cartao__rotulo{ color:var(--text-muted); }
+.cartao--todas .cartao__icone{ background:var(--navy-700); color:#fff; }
+.cartao--todas .cartao__rotulo{ color:var(--navy-700); }
 
 /* --- barra de acessibilidade --- */
 .acessibilidade{
@@ -2513,7 +2527,10 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
 .faixa-servico__inner{
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  /* três filhos agora (links · selo · área restrita): com
+     space-between o selo iria parar no meio da faixa. O selo
+     empurra a si mesmo para a direita e o link vem colado nele. */
+  justify-content:flex-start;
   gap:var(--s4);
   flex-wrap:wrap;
   min-height:42px;
@@ -2545,7 +2562,7 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   display:inline-flex;
   align-items:center;
   gap:7px;
-  margin:0;
+  margin:0 0 0 auto;   /* empurra selo + área restrita para a direita */
   font-size:var(--fs-xs);
   font-weight:500;
   color:#C6D1E4;
@@ -2561,6 +2578,26 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
   background:#6FBF9B;
   flex:none;
 }
+
+/* porta da área restrita, no canto direito da faixa de serviço */
+.servico__restrito{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:42px;
+  font-size:var(--fs-xs);
+  font-weight:500;
+  letter-spacing:.02em;
+  color:#C6D1E4;          /* 10,65:1 sobre o navy-900 */
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+}
+.servico__restrito:hover{
+  color:#fff;
+  border-bottom-color:var(--gold-500);
+  text-decoration:none;
+}
+.servico__restrito svg{ flex:none; opacity:.85; }
 
 /* ---- 2. faixa da marca, escura ---- */
 
@@ -3215,6 +3252,11 @@ body[data-modo="custo"]{
   --line:#BCC4D1;
   --line-strong:#A3AEC0;
   --surface-sunken:#F1F4F9;
+  /* no fundo escuro da aba de custo o fio padrão do ladrilho
+     sumiria (1,04:1). Escurece junto, para o cartão continuar
+     tendo borda visível. */
+  --tile:#E3E6EC;
+  --tile-linha:#A9B3C4;
 }
 body[data-modo="custo"] .section-band{
   background:var(--navy-800);

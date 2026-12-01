@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframes de média fidelidade</title>
+<style>
+:root{
+  --papel:#FBFAF5;
+  --mesa:#E7E3D8;
+  --lapis:#3A3A38;
+  --lapis-fraco:#7A7870;
+  --caixa:#E6E3DA;
+  --caixa-forte:#CFCABB;
+  --fio:#9B968A;
+  --fio-fraco:#CFCABB;
+  --caneta:#2E5D8A;
+  --mao:"Comic Relief","Comic Sans MS",cursive;
+  --ui:"DejaVu Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--mesa);
+  background-image:linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--lapis);
+  font-family:var(--ui);
+  font-size:14px; line-height:1.45;
+}
+.folha{ max-width:1320px; margin:0 auto; padding:34px 24px 80px; }
+
+/* caixa desenhada à mão */
+.mao-caixa{
+  border:2px solid var(--lapis);
+  border-radius:255px 14px 225px 16px/16px 225px 14px 255px;
+}
+
+/* ---------- capa / cabeçalho do caderno ---------- */
+.capa{
+  background:var(--papel);
+  border:2px solid var(--lapis);
+  border-radius:255px 14px 225px 16px/16px 225px 14px 255px;
+  padding:26px 30px 24px;
+  margin-bottom:38px;
+  transform:rotate(-.35deg);
+}
+.capa h1{ font-family:var(--mao); font-size:27px; margin:0 0 2px; font-weight:700; }
+.capa p.sub{ font-family:var(--mao); margin:0 0 18px; color:var(--lapis-fraco); font-size:15px; max-width:64ch; }
+.legenda{ display:flex; flex-wrap:wrap; gap:10px 26px; font-family:var(--mao); font-size:13.5px; color:var(--lapis-fraco); }
+.legenda div b{ color:var(--lapis); font-weight:700; }
+
+/* ---------- moldura de tela ---------- */
+.tela{ margin:0 0 46px; }
+.tela:nth-child(odd) .quadro{ transform:rotate(.3deg); }
+.tela:nth-child(even) .quadro{ transform:rotate(-.25deg); }
+.tela__cabeca{ display:flex; align-items:baseline; gap:10px; margin:0 0 9px; font-family:var(--mao); }
+.tela__num{
+  font-size:14px; font-weight:700;
+  border:2px solid var(--lapis); border-radius:50%;
+  width:30px; height:30px; display:inline-grid; place-items:center;
+  background:var(--papel);
+}
+.tela__nome{ font-family:var(--mao); font-size:20px; font-weight:700; margin:0; }
+.tela__nota{ font-family:var(--mao); font-size:14px; color:var(--lapis-fraco); }
+.quadro{
+  background:var(--papel);
+  border:2px solid var(--lapis);
+  border-radius:255px 14px 225px 16px/16px 225px 14px 255px;
+  overflow:hidden;
+}
+
+/* ---------- peças do wireframe ---------- */
+.w-faixa{ background:var(--caixa-forte); height:22px; display:flex; align-items:center; gap:14px; padding:0 14px; font-size:10.5px; color:var(--lapis-fraco); }
+.w-marca{ background:var(--caixa); padding:15px 14px; text-align:center; border-bottom:1px dashed var(--fio); }
+.w-marca b{ display:block; font-family:var(--mao); font-size:18px; }
+.w-marca span{ font-size:10.5px; color:var(--lapis-fraco); letter-spacing:.1em; }
+.w-menu{ display:flex; border-bottom:2px solid var(--lapis); background:var(--papel); }
+.w-menu span{ flex:1; text-align:center; font-size:10.5px; letter-spacing:.05em; padding:9px 4px; border-right:1px dashed var(--fio-fraco); text-transform:uppercase; color:var(--lapis-fraco); }
+.w-menu span:last-child{ border-right:0 }
+.w-menu span.on{ color:var(--lapis); font-weight:700; box-shadow:inset 0 3px 0 var(--lapis); }
+
+.corpo{ padding:18px; display:grid; gap:16px; }
+.bloco{
+  border:1.5px solid var(--fio); background:var(--papel); padding:13px; position:relative;
+  border-radius:200px 10px 180px 12px/12px 180px 10px 200px;
+}
+.bloco--cheio{ background:var(--caixa); }
+.rot{ font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--lapis-fraco); margin:0 0 7px; }
+.tit{ font-family:var(--mao); font-size:16px; font-weight:700; margin:0 0 4px; }
+.txt{ height:7px; background:var(--caixa-forte); margin:6px 0; }
+.txt.w90{width:90%} .txt.w75{width:75%} .txt.w60{width:60%} .txt.w40{width:40%}
+.num{ font-family:var(--mao); font-size:23px; font-weight:700; }
+.pequeno{ font-size:11.5px; color:var(--lapis-fraco); }
+
+.disco{ width:30px; height:30px; border-radius:50%; background:var(--caixa-forte); border:2px solid var(--lapis); flex:none; }
+.disco--v{ background:var(--papel) }
+.sec{ display:flex; align-items:center; gap:10px; margin:4px 0 2px; }
+.sec b{ font-family:var(--mao); font-size:16px; letter-spacing:.02em; text-transform:uppercase; }
+
+.grade{ display:grid; gap:11px; }
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
+
+.ladrilho{
+  background:var(--caixa); border:1.5px solid var(--fio); padding:13px 8px; text-align:center;
+  border-radius:180px 10px 160px 12px/12px 160px 10px 180px;
+}
+.ladrilho .disco{ margin:0 auto 8px; width:38px; height:38px; }
+.ladrilho span{ font-size:10px; letter-spacing:.04em; text-transform:uppercase; display:block; line-height:1.3; }
+
+.barra{ display:flex; align-items:center; gap:8px; margin:5px 0; font-size:11.5px; }
+.barra i{ font-style:normal; width:185px; color:var(--lapis-fraco); overflow:hidden; white-space:nowrap; }
+.barra u{ text-decoration:none; height:11px; background:var(--caixa-forte); border:1px solid var(--fio); display:block; }
+.barra em{ font-style:normal; margin-left:auto; font-variant-numeric:tabular-nums; }
+
+.btn{
+  display:inline-block; background:var(--papel); color:var(--lapis);
+  font-family:var(--mao); font-size:12.5px; padding:5px 13px;
+  border:2px solid var(--lapis);
+  border-radius:120px 8px 110px 9px/9px 110px 8px 120px;
+}
+.btn--vazio{ border-style:dashed; }
+.campo{
+  border:1.5px dashed var(--fio); background:var(--papel); padding:7px 10px;
+  font-size:11.5px; color:var(--lapis-fraco);
+}
+
+.troca{ position:absolute; top:11px; right:12px; }
+.abas{ display:flex; gap:6px; margin:0 0 10px; }
+.aba{ font-size:11px; padding:6px 12px; border:1.5px solid var(--fio); color:var(--lapis-fraco); }
+.aba.on{ background:var(--caixa-forte); color:var(--lapis); border-color:var(--lapis); font-weight:700; }
+
+table.w{ width:100%; border-collapse:collapse; font-size:11px; }
+table.w th{ text-align:left; border-bottom:2px solid var(--lapis); padding:6px 8px; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--lapis-fraco); }
+table.w td{ border-bottom:1px dashed var(--fio-fraco); padding:6px 8px; }
+table.w td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+
+.rodape{ background:var(--caixa); border-top:2px dashed var(--fio); padding:16px 18px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; font-size:10.5px; color:var(--lapis-fraco); }
+.rodape b{ display:block; font-family:var(--mao); color:var(--lapis); font-size:12px; text-transform:uppercase; margin-bottom:5px; }
+
+/* anotações numeradas, à caneta azul */
+.chama{
+  position:absolute; width:23px; height:23px; border-radius:50%;
+  background:var(--papel); border:2px solid var(--caneta); color:var(--caneta);
+  font-family:var(--mao); font-size:12px; font-weight:700; display:grid; place-items:center;
+  left:7px; top:-11px; z-index:2;
+}
+.notas{
+  margin:12px 0 0; padding:14px 20px; background:var(--papel);
+  border:2px dashed var(--fio);
+  border-radius:230px 12px 210px 14px/14px 210px 12px 230px;
+  transform:rotate(-.2deg);
+}
+.notas ol{ margin:0; padding-left:22px; font-family:var(--mao); font-size:14px; color:var(--caneta); }
+.notas li{ margin:4px 0; }
+.notas li b{ color:var(--caneta); font-weight:700; }
+
+/* modal sobreposto */
+.sobre{ position:relative; }
+.veu{ position:absolute; inset:0; background:rgba(58,58,56,.35); }
+.modal{
+  position:relative; margin:26px auto; width:84%; background:var(--papel);
+  border:2px solid var(--lapis);
+  border-radius:255px 14px 225px 16px/16px 225px 14px 255px;
+  box-shadow:4px 5px 0 rgba(58,58,56,.25);
+}
+.modal__topo{ display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:2px dashed var(--fio); }
+.modal__topo b{ font-family:var(--mao); font-size:16px; }
+.modal__corpo{ padding:14px 18px; }
+@media print{ body{background:#fff;background-image:none} .folha{padding:0} }
+</style>
+</head>
+<body>
+<div class="folha">
+
+<div class="capa">
+  <h1>Portal de Custos e Transparência de PE — rascunho das telas</h1>
+  <p class="sub">Squad Datavix · desafio da SEFAZ-PE no Desafios.Day.<br>
+  Desenhei as seis telas em média fidelidade pra fechar a estrutura antes de mexer no código de verdade. Sem cor ainda, só o esqueleto e o que entra em cada lugar.</p>
+  <div class="legenda">
+    <div><b>cinza preenchido</b> = dado que vem do E-Fisco</div>
+    <div><b>círculo</b> = coisa clicável</div>
+    <div><b>linha cinza</b> = texto que ainda vou escrever</div>
+    <div><b>número azul</b> = comentário meu embaixo da tela</div>
+  </div>
+</div>
+
+<!-- ============ 1. INÍCIO ============ -->
+<section class="tela">
+  <div class="tela__cabeca">
+    <span class="tela__num">01</span>
+    <h2 class="tela__nome">Início</h2>
+    <span class="tela__nota">A página responde às duas perguntas antes de qualquer tabela.</span>
+  </div>
+  <div class="quadro">
+    <div class="w-faixa"><span>O Portal</span><span>Fale Conosco</span><span>Glossário</span><span>Dados Abertos</span></div>
+    <div class="w-marca"><b>PORTAL DE CUSTOS E TRANSPARÊNCIA</b><span>DE PERNAMBUCO</span></div>
+    <div class="w-menu">
+      <span class="on">Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span>
+    </div>
+
+    <div class="corpo">
+      <div class="bloco bloco--cheio">
+        <span class="chama">1</span>
+        <p class="rot">Orçamento do Estado em 2026</p>
+        <div class="grade g4">
+          <div><div class="num">R$ 66,2 bi</div><p class="pequeno">Fixado · 100%</p></div>
+          <div><div class="num">R$ 58,6 bi</div><p class="pequeno">Empenhado · 88,5%</p></div>
+          <div><div class="num">R$ 49,2 bi</div><p class="pequeno">Liquidado · 74,2%</p></div>
+          <div><div class="num">R$ 48,2 bi</div><p class="pequeno">Pago · 72,8%</p></div>
+        </div>
+      </div>
+
+      <div class="grade g2">
+        <div class="bloco">
+          <span class="chama">2</span>
+          <p class="tit">Com o que o Estado gastou?</p>
+          <div class="txt w90"></div><div class="txt w60"></div>
+          <p style="margin:12px 0 0"><span class="btn">Ver a despesa</span></p>
+        </div>
+        <div class="bloco">
+          <p class="tit">Quanto custa manter cada serviço?</p>
+          <div class="txt w90"></div><div class="txt w75"></div>
+          <p style="margin:12px 0 0"><span class="btn">Ver o custo</span></p>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <span class="chama">3</span>
+        <p class="rot">Trilha 1 — Despesa</p>
+        <p class="tit">Para onde vai o dinheiro, por área</p>
+        <div class="barra"><i>Saúde</i><u style="width:46%"></u><em>22,05%</em></div>
+        <div class="barra"><i>Previdência</i><u style="width:35%"></u><em>16,96%</em></div>
+        <div class="barra"><i>Educação</i><u style="width:34%"></u><em>16,67%</em></div>
+        <div class="barra"><i>Segurança</i><u style="width:16%"></u><em>7,86%</em></div>
+        <div class="barra"><i>Gestão</i><u style="width:7%"></u><em>3,59%</em></div>
+      </div>
+
+      <div class="bloco">
+        <p class="tit">Órgãos que mais executam despesa</p>
+        <div class="barra"><i>1 · Secretaria de Saúde</i><u style="width:50%"></u><em>R$ 9,4 bi</em></div>
+        <div class="barra"><i>2 · Secretaria de Educação</i><u style="width:42%"></u><em>R$ 7,9 bi</em></div>
+        <div class="barra"><i>3 · Secretaria de Def. Social</i><u style="width:21%"></u><em>R$ 3,9 bi</em></div>
+        <p class="pequeno" style="margin-top:8px">Ver todos os 71 órgãos</p>
+      </div>
+
+      <div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div>
+      <div class="grade g5">
+        <div class="ladrilho"><div class="disco"></div><span>Despesa por órgão</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>Despesa por credor</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>Contratos vigentes</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div>
+        <div class="ladrilho"><div class="disco disco--v"></div><span>Todas as consultas</span></div>
+      </div>
+
+      <div class="bloco">
+        <span class="chama">4</span>
+        <p class="rot">Trilha 2 — Custo</p>
+        <p class="tit">Principais custos unitários</p>
+        <div class="grade g3">
+          <div class="bloco bloco--cheio"><div class="num">R$ 1.205</div><p class="pequeno">Saúde por habitante · firme</p></div>
+          <div class="bloco bloco--cheio"><div class="num">R$ 16,4 mil</div><p class="pequeno">Educação por aluno · aproximado</p></div>
+          <div class="bloco bloco--cheio"><div class="num">R$ 426</div><p class="pequeno">Segurança por habitante · firme</p></div>
+        </div>
+        <p class="pequeno" style="margin-top:10px">5 lacunas declaradas · Como calculamos</p>
+      </div>
+
+      <div class="bloco">
+        <span class="chama">5</span>
+        <p class="tit">Os 185 municípios, nas duas leituras</p>
+        <div class="grade g2">
+          <div>
+            <p class="rot">Ranking por despesa recebida</p>
+            <div class="barra"><i>1 · Recife</i><u style="width:60%"></u><em>R$ 1,2 mi</em></div>
+            <div class="barra"><i>2 · Jaboatão</i><u style="width:38%"></u><em>R$ 740 mil</em></div>
+            <div class="barra"><i>3 · Caruaru</i><u style="width:30%"></u><em>R$ 590 mil</em></div>
+            <p class="pequeno">… top 7 · <b>Ver ranking completo</b></p>
+          </div>
+          <div>
+            <p class="rot">Ranking por custo por habitante</p>
+            <div class="barra"><i>1 · F. de Noronha</i><u style="width:62%"></u><em>R$ 118,40</em></div>
+            <div class="barra"><i>2 · Ingazeira</i><u style="width:33%"></u><em>R$ 61,20</em></div>
+            <div class="barra"><i>3 · Calumbi</i><u style="width:28%"></u><em>R$ 52,90</em></div>
+            <p class="pequeno">… top 7 · <b>Ver ranking completo</b></p>
+          </div>
+        </div>
+        <p class="pequeno" style="margin-top:8px">A virada entre as duas listas, calculada a partir dos dados.</p>
+      </div>
+
+      <div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div>
+      <div class="grade g5">
+        <div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>Composição do custo</span></div>
+        <div class="ladrilho"><div class="disco"></div><span>O que falta apurar</span></div>
+        <div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div>
+      </div>
+    </div>
+
+    <div class="rodape">
+      <div><b>Fontes</b>E-Fisco · SEFAZ-PE<br>IBGE · estimativa 2024</div>
+      <div><b>Dados abertos</b>CSV · JSON<br>Despesa por órgão</div>
+      <div><b>Atalhos</b>Receitas · Despesas<br>Órgãos · Municípios</div>
+      <div><b>Contato</b>Ouvidoria<br>Fale conosco</div>
+    </div>
+  </div>
+  <div class="notas"><ol>
+    <li><b>Régua de execução.</b> Os quatro valores do E-Fisco na mesma linha, pra dar pra ver logo de cara onde o ano parou.</li>
+    <li><b>As duas perguntas.</b> Botei lado a lado antes de qualquer tabela. Cada botão desce pra uma parte da própria página, não abre outra.</li>
+    <li><b>Parte da despesa.</b> Receita, divisão por área e ranking de órgão. Isso aqui já é público, a gente só reorganizou.</li>
+    <li><b>Parte do custo.</b> É o que o desafio pede e ainda não existe publicado. Preferi mostrar o que falta apurar em vez de esconder.</li>
+    <li><b>Dois rankings.</b> Os mesmos 185 municípios nas duas leituras. É aqui que dá pra ver que gastar muito não é a mesma coisa que custar caro.</li>
+  </ol></div>
+</section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">02</span><h2 class="tela__nome">Geral — aba Despesas</h2><span class="tela__nota">Visão do Estado inteiro.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span class="on">Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Geral</p><p class="tit" style="font-size:21px;margin:0">Geral <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">O Estado inteiro: quanto foi liquidado em 2026 e quem executou.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 49,2 bi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">100%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">5</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 52.0%,var(--caixa-forte) 52.0% 90.0%,var(--caixa) 90.0% 100.0%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Pessoal e encargos 52% · Outras despesas correntes 38% · Investimentos 10%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>Secretaria de Saúde</i><u style="width:50%"></u><em>R$ 9,4 bi</em></div><div class="barra"><i>Secretaria de Educação e Esportes</i><u style="width:42%"></u><em>R$ 7,9 bi</em></div><div class="barra"><i>Secretaria de Defesa Social</i><u style="width:21%"></u><em>R$ 3,9 bi</em></div><div class="barra"><i>IASSEPE</i><u style="width:6%"></u><em>R$ 942,5 mi</em></div><div class="barra"><i>SEAP</i><u style="width:4%"></u><em>R$ 540,3 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Título muda junto.</b> Ganha “· Despesas” ou “· Custos” conforme a aba, senão a pessoa se perde.</li><li><b>Os dois gráficos.</b> A série responde “cresceu?” e a pizza responde “em quê?”.</li><li><b>Ranking é de órgão.</b> Não de município — foi o que o cliente pediu na reunião.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">03</span><h2 class="tela__nome">Geral — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span class="on">Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Geral</p><p class="tit" style="font-size:21px;margin:0">Geral <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa manter o Estado por pernambucano, e de que esse custo é feito.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g4"><div class="bloco"><span class="chama">1</span><div class="num">R$ 5.427</div><p class="pequeno">Custo do Estado por habitante · firme</p></div><div class="bloco"><div class="num">R$ 1.197</div><p class="pequeno">Saúde por habitante · firme</p></div><div class="bloco"><div class="num">R$ 16.392</div><p class="pequeno">Educação por aluno · aproximado</p></div><div class="bloco"><div class="num">R$ 426</div><p class="pequeno">Segurança por habitante · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Pessoal e encargos</i><u style="width:52%"></u><em>52%</em></div><div class="barra"><i>Outras despesas correntes</i><u style="width:38%"></u><em>38%</em></div><div class="barra"><i>Investimentos</i><u style="width:10%"></u><em>10%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Depreciação de ativos</td><td>Custo subestimado</td><td>Patrimônio / SEFAZ</td></tr><tr><td>Rateio da administração</td><td>Custo por área impreciso</td><td>Centro de custo</td></tr><tr><td>Restos a pagar de anos anteriores</td><td>Ano fecha incompleto</td><td>E-Fisco série</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>Troca de aba.</b> A URL guarda o estado (<code>#custos</code>) pra poder mandar o link já na aba certa.</li><li><b>Composição.</b> Mostrar de que o custo é feito antes de sair comparando órgão com órgão.</li><li><b>O que falta.</b> Achei importante o portal dizer o que ele ainda não sabe, senão vira número inventado.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">04</span><h2 class="tela__nome">Educação — aba Despesas</h2><span class="tela__nota">Recorte pela função 12 — Educação.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span>Geral</span><span class="on">Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Educação</p><p class="tit" style="font-size:21px;margin:0">Educação <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto o Estado liquidou na função 12, repartido entre pessoal, custeio e investimento.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 8,20 bi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">16,67%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">3</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 47.8%,var(--caixa-forte) 47.8% 85.9%,var(--caixa) 85.9% 99.0%,var(--papel) 99.0% 100.0%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Pessoal e encargos 47.8% · Outras despesas correntes 38.1% · Investimentos 13.1% · Inversões financeiras 1%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>Secretaria de Educação e Esportes</i><u style="width:92%"></u><em>R$ 7,9 bi</em></div><div class="barra"><i>UPE</i><u style="width:12%"></u><em>R$ 268,4 mi</em></div><div class="barra"><i>FUNDARPE / apoio</i><u style="width:3%"></u><em>R$ 61,0 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Educação tem o investimento mais alto</b> das áreas (13,1%). Vale deixar visível na pizza.</li><li><b>UPE entra aqui</b> mesmo sendo autarquia, porque a despesa está na função 12.</li><li><b>Comparador.</b> Mesma peça das outras abas, só muda a lista de órgãos.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">05</span><h2 class="tela__nome">Educação — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span>Geral</span><span class="on">Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Educação</p><p class="tit" style="font-size:21px;margin:0">Educação <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa manter um estudante e uma escola da rede estadual por ano.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g3"><div class="bloco"><span class="chama">1</span><div class="num">R$ 16.392</div><p class="pequeno">Por estudante da rede estadual, por ano · aproximado</p></div><div class="bloco"><div class="num">R$ 7,58 mi</div><p class="pequeno">Por unidade da rede estadual, por ano · aproximado</p></div><div class="bloco"><div class="num">R$ 905</div><p class="pequeno">Educação por habitante de PE · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Pessoal e encargos</i><u style="width:47.8%"></u><em>47.8%</em></div><div class="barra"><i>Outras despesas correntes</i><u style="width:38.1%"></u><em>38.1%</em></div><div class="barra"><i>Investimentos</i><u style="width:13.1%"></u><em>13.1%</em></div><div class="barra"><i>Inversões financeiras</i><u style="width:1%"></u><em>1%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Matrículas da rede estadual</td><td>Denominador aproximado</td><td>Sinopse do Censo Escolar / INEP</td></tr><tr><td>Prédios e equipamentos</td><td>Custo por escola subestimado</td><td>Inventário patrimonial</td></tr><tr><td>Rateio da Secretaria</td><td>Custo por aluno impreciso</td><td>Centro de custo</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>Esta é a ideia 2 do nosso briefing</b> — custo por aluno. É a tela que a gente prometeu priorizar.</li><li><b>Denominador aproximado.</b> 500 mil alunos é o “cerca de” da divulgação oficial. Trocar pelo número fechado do INEP é um campo só no dados.js.</li><li><b>Custo por escola.</b> R$ 7,58 mi por unidade sai de 1.082 unidades — mesma ressalva.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">06</span><h2 class="tela__nome">Saúde — aba Despesas</h2><span class="tela__nota">Recorte pela função 10 — Saúde.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span class="on">Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Saúde</p><p class="tit" style="font-size:21px;margin:0">Saúde <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto o Estado liquidou na função 10 e como isso se divide.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 10,84 bi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">22,05%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">3</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 71.3%,var(--caixa-forte) 71.3% 94.5%,var(--caixa) 94.5% 99.9%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Outras despesas correntes 71.3% · Pessoal e encargos 23.2% · Investimentos 5.4%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>Secretaria de Saúde</i><u style="width:88%"></u><em>R$ 9,4 bi</em></div><div class="barra"><i>IASSEPE</i><u style="width:9%"></u><em>R$ 942,5 mi</em></div><div class="barra"><i>Hemobrás / FUSAM</i><u style="width:5%"></u><em>R$ 540,3 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Maior área do orçamento</b> (22,05%), por isso abre a lista na inicial.</li><li><b>Saúde é a única invertida:</b> 71% em custeio e só 23% em pessoal. Dá pra explicar na legenda.</li><li><b>Três órgãos só.</b> Lista curta, não precisa de “ver todos”.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">07</span><h2 class="tela__nome">Saúde — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span class="on">Saúde</span><span>Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Saúde</p><p class="tit" style="font-size:21px;margin:0">Saúde <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa manter a saúde estadual por pernambucano.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g3"><div class="bloco"><span class="chama">1</span><div class="num">R$ 1.197</div><p class="pequeno">Saúde estadual por pernambucano · firme</p></div><div class="bloco"><div class="num">R$ 99,76</div><p class="pequeno">Por pernambucano, por mês · firme</p></div><div class="bloco"><div class="num">22,05%</div><p class="pequeno">Fatia do liquidado do Estado · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Outras despesas correntes</i><u style="width:71.3%"></u><em>71.3%</em></div><div class="barra"><i>Pessoal e encargos</i><u style="width:23.2%"></u><em>23.2%</em></div><div class="barra"><i>Investimentos</i><u style="width:5.4%"></u><em>5.4%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Leitos e atendimentos</td><td>Só dá custo por habitante, não por atendimento</td><td>DATASUS / SES-PE</td></tr><tr><td>Depreciação de hospitais</td><td>Custo subestimado</td><td>Patrimônio</td></tr><tr><td>Transferências federais</td><td>Origem do recurso não separada</td><td>Fonte no E-Fisco</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>Custo por habitante dá R$ 1.197.</b> Botei também o valor mensal porque na banca ajuda a dar escala.</li><li><b>Composição herdada da aba de despesa</b> — é o mesmo dado, outra leitura.</li><li><b>A lacuna que mais incomoda</b> é não ter atendimentos: sem isso não dá custo por procedimento.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">08</span><h2 class="tela__nome">Gestão — aba Despesas</h2><span class="tela__nota">Recorte pela funções de administração.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span class="on">Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Gestão</p><p class="tit" style="font-size:21px;margin:0">Gestão <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">As funções de administração: a máquina que faz o Estado funcionar.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 1,77 bi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">3,59%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">3</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 52.7%,var(--caixa-forte) 52.7% 91.5%,var(--caixa) 91.5% 97.3%,var(--papel) 97.3% 100.0%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Pessoal e encargos 52.7% · Outras despesas correntes 38.8% · Investimentos 5.8% · Inversões financeiras 2.7%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>Secretaria de Administração</i><u style="width:61%"></u><em>R$ 1,07 bi</em></div><div class="barra"><i>SEFAZ</i><u style="width:24%"></u><em>R$ 428,0 mi</em></div><div class="barra"><i>SEPLAG</i><u style="width:11%"></u><em>R$ 192,1 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Área pequena</b> (3,59%) mas é a que todo mundo pergunta, então ganhou aba própria.</li><li><b>SEFAZ aparece aqui</b> — é o nosso cliente, bom ele se ver no portal.</li><li><b>Investimento quase zero,</b> como esperado numa área de custeio.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">09</span><h2 class="tela__nome">Gestão — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span class="on">Gestão</span><span>Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Gestão</p><p class="tit" style="font-size:21px;margin:0">Gestão <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa a máquina administrativa por pernambucano.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g3"><div class="bloco"><span class="chama">1</span><div class="num">R$ 195</div><p class="pequeno">Máquina administrativa por habitante · firme</p></div><div class="bloco"><div class="num">R$ 16,22</div><p class="pequeno">Por habitante, por mês · firme</p></div><div class="bloco"><div class="num">3,59%</div><p class="pequeno">Fatia do liquidado do Estado · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Pessoal e encargos</i><u style="width:52.7%"></u><em>52.7%</em></div><div class="barra"><i>Outras despesas correntes</i><u style="width:38.8%"></u><em>38.8%</em></div><div class="barra"><i>Investimentos</i><u style="width:5.8%"></u><em>5.8%</em></div><div class="barra"><i>Inversões financeiras</i><u style="width:2.7%"></u><em>2.7%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Servidores por órgão</td><td>Não dá custo por servidor</td><td>Folha, sem dado pessoal</td></tr><tr><td>Rateio para as outras áreas</td><td>A gestão aparece como área própria</td><td>Centro de custo</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>R$ 195 por habitante</b> é o número que a imprensa costuma pedir.</li><li><b>Composição.</b> Metade é pessoal; o resto é contrato e custeio.</li><li><b>Lacuna do rateio:</b> hoje a gestão aparece como área própria, mas parte dela deveria ser distribuída nas outras.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">10</span><h2 class="tela__nome">Cultura — aba Despesas</h2><span class="tela__nota">Recorte pela função 13 — Cultura.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span class="on">Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Cultura</p><p class="tit" style="font-size:21px;margin:0">Cultura <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Função 13 — a menor das áreas que o portal destaca.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 352,7 mi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">0,72%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">3</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 83.9%,var(--caixa-forte) 83.9% 92.2%,var(--caixa) 92.2% 100.0%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Outras despesas correntes 83.9% · Pessoal e encargos 8.3% · Investimentos 7.8%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>FUNDARPE</i><u style="width:74%"></u><em>R$ 261,0 mi</em></div><div class="barra"><i>Secretaria de Cultura</i><u style="width:19%"></u><em>R$ 67,0 mi</em></div><div class="barra"><i>Outros órgãos</i><u style="width:7%"></u><em>R$ 24,7 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Menor área</b> (0,72%). Mantive a mesma estrutura das outras pra não parecer de segunda.</li><li><b>Quase tudo custeio</b> (83,9%) — são editais e repasses, não folha.</li><li><b>FUNDARPE concentra</b> três quartos da execução.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">11</span><h2 class="tela__nome">Cultura — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span class="on">Cultura</span><span>Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Cultura</p><p class="tit" style="font-size:21px;margin:0">Cultura <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa a política cultural por pernambucano.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g3"><div class="bloco"><span class="chama">1</span><div class="num">R$ 39</div><p class="pequeno">Política cultural por habitante · firme</p></div><div class="bloco"><div class="num">R$ 3,24</div><p class="pequeno">Por habitante, por mês · firme</p></div><div class="bloco"><div class="num">0,72%</div><p class="pequeno">Fatia do liquidado do Estado · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Outras despesas correntes</i><u style="width:83.9%"></u><em>83.9%</em></div><div class="barra"><i>Pessoal e encargos</i><u style="width:8.3%"></u><em>8.3%</em></div><div class="barra"><i>Investimentos</i><u style="width:7.8%"></u><em>7.8%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Equipamentos culturais ativos</td><td>Não dá custo por equipamento</td><td>Mapa cultural / FUNDARPE</td></tr><tr><td>Público atendido</td><td>Não dá custo por pessoa alcançada</td><td>Relatório da Secretaria</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>R$ 39 por habitante no ano</b>, R$ 3,24 por mês. O valor mensal ajuda a dimensionar.</li><li><b>Composição.</b> Fica claro que é dinheiro de edital, não de folha.</li><li><b>Sem equipamento cultural mapeado</b> não dá pra fazer custo por teatro ou museu — ficou como lacuna.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">12</span><h2 class="tela__nome">Segurança — aba Despesas</h2><span class="tela__nota">Recorte pela função 06 — Segurança Pública.</span></div><div class="quadro"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span class="on">Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Segurança</p><p class="tit" style="font-size:21px;margin:0">Segurança <span style="color:var(--lapis-fraco);font-weight:400">· Despesas</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Função 06 — Segurança Pública, incluindo o sistema prisional.</p><span class="troca btn">Ir para custos →</span></div><div class="corpo"><div class="grade g3"><div class="bloco bloco--cheio"><span class="chama">1</span><div class="num">R$ 3,86 bi</div><p class="pequeno">Liquidado em 2026</p></div><div class="bloco bloco--cheio"><div class="num">7,86%</div><p class="pequeno">Do liquidado do Estado</p></div><div class="bloco bloco--cheio"><div class="num">3</div><p class="pequeno">Órgãos nessa conta</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">Como evoluiu, e em que é gasto</p><div class="grade g2"><div><div style="display:flex;align-items:flex-end;gap:5px;height:86px;margin:8px 0"><u style="flex:1;height:34%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:48%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:44%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:52%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:61%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:58%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:70%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:74%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:69%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:82%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:88%;background:var(--caixa-forte);border:1px solid var(--fio);display:block"></u><u style="flex:1;height:100%;background:var(--caixa-forte);border:1px solid var(--fio);display:block;background:var(--fio)"></u></div><p class="pequeno">Série 2008 – 2026 · botão “Ver dados completos” abre a tabela</p></div><div style="display:grid;place-items:center"><div style="width:92px;height:92px;border-radius:50%;border:2px solid var(--lapis);background:conic-gradient(var(--fio) 0.0% 71.2%,var(--caixa-forte) 71.2% 93.8%,var(--caixa) 93.8% 100.0%)"></div><p class="pequeno" style="margin-top:7px;text-align:center">Pessoal e encargos 71.2% · Outras despesas correntes 22.6% · Investimentos 6.2%</p></div></div></div><div class="bloco"><span class="chama">3</span><p class="tit">Órgãos que mais executam</p><div class="barra"><i>Secretaria de Defesa Social</i><u style="width:86%"></u><em>R$ 3,3 bi</em></div><div class="barra"><i>SEAP</i><u style="width:14%"></u><em>R$ 540,3 mi</em></div><div class="barra"><i>Perícia Forense</i><u style="width:4%"></u><em>R$ 152,2 mi</em></div><p class="pequeno" style="margin-top:7px">Ver todos os órgãos</p></div><div class="bloco"><p class="tit">Comparar dois órgãos</p><div class="grade g3" style="align-items:end"><div><p class="rot">Órgão A</p><div class="campo">Selecione…</div></div><div><p class="rot">Órgão B</p><div class="campo">Selecione…</div></div><div><span class="btn">Comparar</span></div></div></div><div class="sec"><span class="disco"></span><b>Consultas sobre despesas</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Por credor</span></div><div class="ladrilho"><div class="disco"></div><span>Contratos</span></div><div class="ladrilho"><div class="disco"></div><span>Série histórica</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Todas</span></div></div></div></div><div class="notas"><ol><li><b>Terceira maior área</b> (7,86%).</li><li><b>71% é pessoal</b> — é uma área de efetivo, e isso muda como o custo deve ser lido.</li><li><b>SEAP entra aqui</b> e é um dos dois órgãos do piloto de custos da SEFAZ com a Fipe.</li></ol></div></section>
+
+<section class="tela"><div class="tela__cabeca"><span class="tela__num">13</span><h2 class="tela__nome">Segurança — aba Custos</h2><span class="tela__nota">Mesmo botão no canto, conteúdo trocado. O fundo escurece um tom.</span></div><div class="quadro" style="background:#F2EFE6"><div class="w-menu"><span>Início</span><span>Geral</span><span>Educação</span><span>Saúde</span><span>Gestão</span><span>Cultura</span><span class="on">Segurança</span></div><div class="bloco" style="border:0;border-bottom:2px dashed var(--fio);background:var(--caixa-forte);border-radius:0;padding:18px 20px"><p class="pequeno" style="margin:0 0 4px">Início / Segurança</p><p class="tit" style="font-size:21px;margin:0">Segurança <span style="color:var(--lapis-fraco);font-weight:400">· Custos</span></p><p class="pequeno" style="margin:4px 0 0;max-width:62ch">Quanto custa a segurança pública por pernambucano.</p><span class="troca btn">← Ir para despesas</span></div><div class="corpo"><div class="grade g3"><div class="bloco"><span class="chama">1</span><div class="num">R$ 426</div><p class="pequeno">Segurança pública por pernambucano · firme</p></div><div class="bloco"><div class="num">R$ 35,53</div><p class="pequeno">Por pernambucano, por mês · firme</p></div><div class="bloco"><div class="num">7,86%</div><p class="pequeno">Fatia do liquidado do Estado · firme</p></div></div><div class="bloco"><span class="chama">2</span><p class="tit">De que esse custo é feito</p><div class="barra"><i>Pessoal e encargos</i><u style="width:71.2%"></u><em>71.2%</em></div><div class="barra"><i>Outras despesas correntes</i><u style="width:22.6%"></u><em>22.6%</em></div><div class="barra"><i>Investimentos</i><u style="width:6.2%"></u><em>6.2%</em></div></div><div class="bloco"><span class="chama">3</span><p class="tit">O que ainda falta apurar</p><table class="w"><tr><th>Lacuna</th><th>Efeito no número</th><th>O que resolveria</th></tr><tr><td>Efetivo por corporação</td><td>Não dá custo por agente</td><td>Folha, sem dado pessoal</td></tr><tr><td>Frota e equipamento</td><td>Custo subestimado</td><td>Patrimônio</td></tr><tr><td>Unidades prisionais</td><td>Não dá custo por vaga</td><td>SEAP</td></tr></table></div><div class="sec"><span class="disco"></span><b>Consultas sobre custos</b></div><div class="grade g5"><div class="ladrilho"><div class="disco"></div><span>Custo por área</span></div><div class="ladrilho"><div class="disco"></div><span>Custo por órgão</span></div><div class="ladrilho"><div class="disco"></div><span>Composição</span></div><div class="ladrilho"><div class="disco"></div><span>O que falta</span></div><div class="ladrilho"><div class="disco disco--v"></div><span>Como calculamos</span></div></div></div></div><div class="notas"><ol><li><b>R$ 426 por habitante.</b> O número mensal fica em R$ 35,53.</li><li><b>Composição dominada por pessoal,</b> o que explica por que o custo quase não oscila entre anos.</li><li><b>Sem efetivo por corporação</b> não dá custo por agente. E não vamos usar dado nominal de servidor — LGPD.</li></ol></div></section>
+
+<!-- ============ 5. MODAL DE CONSULTA ============ -->
+<section class="tela">
+  <div class="tela__cabeca">
+    <span class="tela__num">14</span>
+    <h2 class="tela__nome">Consulta aberta (modal)</h2>
+    <span class="tela__nota">Os dez cartões de consulta abrem esta mesma peça, com outro conteúdo.</span>
+  </div>
+  <div class="quadro sobre" style="min-height:430px;background:var(--caixa)">
+    <div class="veu"></div>
+    <div class="modal">
+      <div class="modal__topo">
+        <span class="disco" style="width:26px;height:26px"></span>
+        <b>Despesa por órgão</b>
+        <span class="btn btn--vazio" style="margin-left:auto">Baixar CSV</span>
+        <span style="font-size:16px;color:var(--tinta-fraca)">✕</span>
+      </div>
+      <div class="modal__corpo">
+        <span class="chama">1</span>
+        <div class="grade g2" style="margin-bottom:10px">
+          <div class="campo">Buscar órgão…</div>
+          <div class="campo">Ordenar por: valor liquidado ▾</div>
+        </div>
+        <table class="w">
+          <tr><th>#</th><th>Órgão</th><th class="n">Empenhado</th><th class="n">Liquidado</th><th class="n">% do total</th></tr>
+          <tr><td>1</td><td>SECRETARIA DE SAÚDE</td><td class="n">R$ 11,2 bi</td><td class="n">R$ 9,4 bi</td><td class="n">19,12%</td></tr>
+          <tr><td>2</td><td>SECRETARIA DE EDUCAÇÃO E ESPORTES</td><td class="n">R$ 9,1 bi</td><td class="n">R$ 7,9 bi</td><td class="n">16,07%</td></tr>
+          <tr><td>3</td><td>SECRETARIA DE DEFESA SOCIAL</td><td class="n">R$ 4,3 bi</td><td class="n">R$ 3,9 bi</td><td class="n">7,93%</td></tr>
+          <tr><td>4</td><td>IASSEPE</td><td class="n">R$ 1,0 bi</td><td class="n">R$ 942,5 mi</td><td class="n">1,92%</td></tr>
+          <tr><td>5</td><td>SEAP</td><td class="n">R$ 612,0 mi</td><td class="n">R$ 540,3 mi</td><td class="n">1,10%</td></tr>
+        </table>
+        <p class="pequeno" style="margin-top:8px">Mostrando todos os 71. Soma: R$ 49.160.448.053,23 — bate com o painel geral.</p>
+      </div>
+    </div>
+  </div>
+  <div class="notas"><ol>
+    <li><b>Reaproveitei a mesma janela.</b> Busca, ordenação e download iguais nas dez consultas, pra não ter que aprender duas telas diferentes.</li>
+  </ol></div>
+</section>
+
+<!-- ============ 6. RANKING COMPLETO ============ -->
+<section class="tela">
+  <div class="tela__cabeca">
+    <span class="tela__num">15</span>
+    <h2 class="tela__nome">Ranking completo dos 185 municípios</h2>
+    <span class="tela__nota">Aberto pelo “Ver ranking completo” de qualquer uma das duas listas da inicial.</span>
+  </div>
+  <div class="quadro sobre" style="min-height:400px;background:var(--caixa)">
+    <div class="veu"></div>
+    <div class="modal">
+      <div class="modal__topo">
+        <span class="disco" style="width:26px;height:26px"></span>
+        <b>Municípios — custo por habitante</b>
+        <span class="btn btn--vazio" style="margin-left:auto">Baixar CSV</span>
+        <span style="font-size:16px;color:var(--tinta-fraca)">✕</span>
+      </div>
+      <div class="modal__corpo">
+        <span class="chama">1</span>
+        <div class="grade g3" style="margin-bottom:10px">
+          <div class="campo">Buscar município…</div>
+          <div class="campo">Região: todas ▾</div>
+          <div class="campo">Leitura: custo por habitante ▾</div>
+        </div>
+        <table class="w">
+          <tr><th>#</th><th>Município</th><th class="n">População</th><th class="n">Recebido</th><th class="n">Por habitante</th></tr>
+          <tr><td>1</td><td>Fernando de Noronha</td><td class="n">3.140</td><td class="n">R$ 371,8 mil</td><td class="n">R$ 118,40</td></tr>
+          <tr><td>2</td><td>Ingazeira</td><td class="n">4.512</td><td class="n">R$ 276,1 mil</td><td class="n">R$ 61,20</td></tr>
+          <tr><td>3</td><td>Calumbi</td><td class="n">5.633</td><td class="n">R$ 297,9 mil</td><td class="n">R$ 52,90</td></tr>
+          <tr><td>…</td><td>…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
+          <tr><td>61</td><td>Recife</td><td class="n">1.488.920</td><td class="n">R$ 1,2 mi</td><td class="n">R$ 0,81</td></tr>
+        </table>
+        <p class="pequeno" style="margin-top:8px">185 municípios · 9.058.931 habitantes · R$ 7,5 mi recebidos</p>
+      </div>
+    </div>
+  </div>
+  <div class="notas"><ol>
+    <li><b>Filtro por região.</b> Por enquanto as cinco macrorregiões. Quero trocar pelo mapa das 12 Regiões de Desenvolvimento, falta achar a tabela de município por RD.</li>
+  </ol></div>
+</section>
+
+</div>
+</body>
+</html>

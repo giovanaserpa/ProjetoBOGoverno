@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enviar nova base — Área restrita</title>
+<meta name="description" content="Tela de envio e conferência de uma nova extração do E-Fisco. Protótipo.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body data-admin>
+
+<header class="adm-topo">
+  <div class="adm-topo__inner">
+    <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
+    <span class="adm-topo__tag">Área restrita</span>
+    <p class="adm-topo__user">
+      <span>servidor@sefaz.pe.gov.br</span>
+      <a href="admin.html">Sair</a>
+    </p>
+  </div>
+</header>
+
+<div id="adm-abas"></div>
+
+<main class="adm-main" id="conteudo">
+  <div class="adm-wrap">
+
+    <div class="adm-cabeca">
+      <h1>Enviar nova base</h1>
+      <p><a href="admin-painel.html">← Voltar ao painel</a></p>
+    </div>
+
+    <ol class="adm-passos" style="list-style:none;margin:0 0 var(--s5);padding:0">
+      <li class="adm-passo"><b>1</b> Escolher o conjunto</li>
+      <li class="adm-passo"><b>2</b> Anexar o arquivo</li>
+      <li class="adm-passo" aria-current="step"><b>3</b> Conferência</li>
+    </ol>
+
+    <section class="adm-bloco">
+      <h2>1 · Conjunto</h2>
+      <div class="campo">
+        <label for="conjunto">Qual conjunto está sendo substituído</label>
+        <select id="conjunto" class="campo-select" style="width:100%;padding:10px 12px;font:inherit;font-size:var(--fs-body);border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)">
+          <option selected>Despesa por órgão</option>
+          <option>Despesa por função</option>
+          <option>Credores</option>
+          <option>Receita</option>
+          <option>Transferências a municípios</option>
+          <option>Série histórica</option>
+          <option>Contratos vigentes</option>
+        </select>
+        <p class="campo__dica">Em uso desde 24/11/2026 · 71 órgãos · soma R$ 49.160.448.053,23</p>
+      </div>
+    </section>
+
+    <section class="adm-bloco">
+      <h2>2 · Arquivo</h2>
+      <div class="adm-solta">
+        <b>Arraste o CSV ou JSON exportado do E-Fisco</b>
+        ou clique para escolher · até 20 MB · codificação UTF-8
+      </div>
+      <p class="campo__dica" style="margin-top:var(--s3)">
+        Exemplo carregado: <strong>despesa-orgao-2026-12-01.csv</strong> · 72 linhas · 8 colunas · 41 KB
+      </p>
+    </section>
+
+    <section class="adm-bloco">
+      <h2>3 · Conferência</h2>
+      <ul class="adm-checagem">
+        <li class="ok"><span class="marca" aria-hidden="true">✓</span>
+          <span>Colunas esperadas presentes</span>
+          <span class="detalhe">órgão, código, empenhada, liquidada, paga</span></li>
+        <li class="ok"><span class="marca" aria-hidden="true">✓</span>
+          <span>Soma do liquidado bate com o painel geral</span>
+          <span class="detalhe">R$ 49.160.448.053,23 · diferença R$ 0,00</span></li>
+        <li class="ok"><span class="marca" aria-hidden="true">✓</span>
+          <span>Nenhum órgão com pago maior que liquidado</span>
+          <span class="detalhe">0 de 71 linhas</span></li>
+        <li class="ok"><span class="marca" aria-hidden="true">✓</span>
+          <span>Nenhum valor negativo ou vazio</span>
+          <span class="detalhe">0 ocorrências</span></li>
+        <li class="falha"><span class="marca" aria-hidden="true">✕</span>
+          <span>Um órgão novo não está no de-para de nomes</span>
+          <span class="detalhe">“AGÊNCIA PERNAMBUCANA DE ÁGUAS E CLIMA”</span></li>
+        <li class="espera"><span class="marca" aria-hidden="true">—</span>
+          <span>Sem dado pessoal de servidor</span>
+          <span class="detalhe">verificação manual · LGPD</span></li>
+      </ul>
+
+      <h2 style="margin-top:var(--s5)">Prévia das cinco primeiras linhas</h2>
+      <table class="adm-tabela">
+        <thead>
+          <tr><th scope="col">Órgão</th><th scope="col">Empenhada</th><th scope="col">Liquidada</th><th scope="col">Paga</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SECRETARIA DE SAÚDE</td><td>R$ 11.218.400.112,07</td><td>R$ 9.401.233.880,14</td><td>R$ 9.120.887.004,55</td></tr>
+          <tr><td>SECRETARIA DE EDUCAÇÃO E ESPORTES</td><td>R$ 9.104.770.019,88</td><td>R$ 7.898.410.552,31</td><td>R$ 7.740.112.009,02</td></tr>
+          <tr><td>SECRETARIA DE DEFESA SOCIAL</td><td>R$ 4.301.556.740,19</td><td>R$ 3.899.004.117,60</td><td>R$ 3.812.447.330,71</td></tr>
+          <tr><td>IASSEPE</td><td>R$ 1.044.219.886,40</td><td>R$ 942.508.771,33</td><td>R$ 930.117.449,08</td></tr>
+          <tr><td>SEAP</td><td>R$ 612.004.118,55</td><td>R$ 540.311.902,74</td><td>R$ 528.900.441,16</td></tr>
+        </tbody>
+      </table>
+
+      <div class="adm-acoes">
+        <button type="button" class="botao" disabled style="opacity:.55;cursor:not-allowed">Publicar</button>
+        <button type="button" class="botao botao--vazio">Salvar como rascunho</button>
+        <a class="botao botao--perigo" href="admin-painel.html">Cancelar</a>
+      </div>
+      <p class="campo__dica" style="margin-top:var(--s3)">
+        “Publicar” fica travado enquanto houver uma conferência reprovada. No caso acima,
+        o órgão novo precisa ser incluído no de-para antes — senão ele apareceria sem nome
+        legível nas telas públicas.
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="adm-rodape">
+  <div class="adm-wrap">
+    <span>Portal de Custos e Transparência de Pernambuco</span>
+    <span>Dados: E-Fisco / SEFAZ-PE · IBGE · INEP</span>
+    <span><a href="index.html">Portal público</a></span>
+  </div>
+</footer>
+
+<script src="assets/js/dados.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

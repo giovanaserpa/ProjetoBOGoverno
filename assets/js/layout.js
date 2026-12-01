@@ -72,6 +72,13 @@
           '<ul class="servico__links">' + atalhos + "</ul>" +
           '<p class="servico__selo"><span class="servico__ponto" aria-hidden="true"></span>' +
             "Dados de " + DADOS.execucao.consultaEm + "</p>" +
+          // porta da área restrita, no mesmo canto em que o portal
+          // oficial põe os serviços. Fica discreta de propósito:
+          // é para quem publica, não para quem consulta.
+          '<a class="servico__restrito" href="admin.html">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' +
+              '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' +
+            "Área restrita</a>" +
         "</div>" +
       "</div>" +
 
@@ -309,8 +316,8 @@
           '<div class="container site-footer__base-inner">' +
             '<p class="base-marca"><span class="base-marca__uf">PE</span>' +
               "Portal de Custos e Transparência de Pernambuco</p>" +
-            '<p class="base-org">Protótipo acadêmico — squad <b>Datavix</b> · ' +
-              "Ciência da Computação, UNIT Recife</p>" +
+            '<p class="base-org">Projeto independente de dados abertos, ' +
+              "construído sobre as bases públicas do Estado</p>" +
             '<p class="base-fonte">Dados do Portal da Transparência de Pernambuco ' +
               "(E-Fisco/SEFAZ) e do IBGE · consulta em " + e.consultaEm + "</p>" +
             '<p class="base-aviso">Não é um site oficial do Governo do Estado de Pernambuco.</p>' +
@@ -369,7 +376,7 @@
     function jsonTudo() {
       return JSON.stringify({
         gerado_em: new Date().toISOString(),
-        aviso: "Protótipo acadêmico (squad Datavix). Não é fonte oficial. " +
+        aviso: "Não é fonte oficial: reaproveita dados públicos do E-Fisco. " +
                DADOS.municipios.ressalva,
         execucao: DADOS.execucao,
         receita: DADOS.receita,
@@ -1937,6 +1944,27 @@
         ? "Ir para a aba de custos desta área"
         : "Voltar para a aba de despesas desta área");
     });
+    // o título diz em que aba se está: "Geral · Custos"
+    document.querySelectorAll(".section-band__title").forEach(function (h) {
+      if (!h.getAttribute("data-titulo-base")) {
+        h.setAttribute("data-titulo-base", h.textContent.trim());
+      }
+      var base = h.getAttribute("data-titulo-base");
+      h.innerHTML = base +
+        '<span class="section-band__modo">' +
+          (modo === "custo" ? "Custos" : "Despesas") +
+        "</span>";
+    });
+
+    // e a trilha de migalhas acompanha
+    document.querySelectorAll(".breadcrumb").forEach(function (bc) {
+      if (!bc.getAttribute("data-bc-base")) {
+        bc.setAttribute("data-bc-base", bc.innerHTML);
+      }
+      bc.innerHTML = bc.getAttribute("data-bc-base") +
+        " / " + (modo === "custo" ? "Custos" : "Despesas");
+    });
+
     // a descrição da faixa fala da pergunta da aba
     document.querySelectorAll("[data-desc-" + modo + "]").forEach(function (el) {
       var t = el.getAttribute("data-desc-" + modo);
@@ -1996,12 +2024,14 @@
                  : fixo === "despesa" ? CONSULTAS_DESPESA
                  : consultasDoModo();
     lista.innerHTML = conjunto.map(function (c) {
-      var cor = c.cor ? ' style="--cor:var(--cor-' + c.cor + ')"' : "";
+      // a variante de texto, não a de preenchimento: a mesma cor
+      // serve ao disco e ao rótulo, e passa contraste nos dois
+      var cor = c.cor ? ' style="--cor:var(--txt-' + c.cor + ')"' : "";
       var mod = c.cor ? "" : " cartao--todas";
       return "<li>" +
         '<a class="cartao' + mod + '" href="#" data-consulta="' + c.chave + '"' + cor + ">" +
           '<span class="cartao__icone">' +
-            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
               ICONES[c.chave] +
             "</svg>" +
           "</span>" +
@@ -2019,7 +2049,7 @@
       el.classList.add("secao");
       el.innerHTML =
         '<span class="secao__disco" aria-hidden="true">' +
-          '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+          '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
             (ICONES[el.getAttribute("data-icone")] || ICONES.historico) +
           "</svg>" +
         "</span>" +
