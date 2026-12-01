@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuperar senha — Portal de Custos e Transparência</title>
+<meta name="description" content="Recuperação de senha de acesso à área de administração do portal.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body data-admin>
+
+<header class="adm-topo">
+  <div class="adm-topo__inner">
+    <p class="adm-topo__marca">Portal de Custos e Transparência<span>Pernambuco</span></p>
+    <span class="adm-topo__tag">Login</span>
+  </div>
+</header>
+
+<main class="adm-main" id="conteudo">
+  <div class="adm-wrap">
+
+    <form class="adm-login" action="admin.html" method="get">
+      <h1>Recuperar senha</h1>
+      <p>Informe o e-mail institucional cadastrado. Enviaremos um link de redefinição,
+      válido por 30 minutos.</p>
+
+      <div class="campo">
+        <label for="email">E-mail institucional</label>
+        <input type="email" id="email" name="email" autocomplete="username" placeholder="nome@sefaz.pe.gov.br" required>
+        <p class="campo__dica">Precisa ser o mesmo endereço usado para entrar no painel.</p>
+      </div>
+
+      <button type="submit" class="botao botao--largo">Enviar link de redefinição</button>
+
+      <p class="adm-login__rodape">
+        <a href="admin.html">Voltar para o login</a>
+      </p>
+    </form>
+
+    <div class="adm-login" style="margin-top:0">
+      <h2 style="font-size:var(--fs-h3);margin:0 0 var(--s3)">Não recebeu o e-mail?</h2>
+      <ul class="lista-mapa">
+        <li><b>Confira a caixa de spam</b>
+          <span class="pequeno">O remetente é o próprio domínio da Secretaria.</span></li>
+        <li><b>Confirme o endereço</b>
+          <span class="pequeno">Só endereços institucionais cadastrados recebem o link.</span></li>
+        <li><b>Procure o administrador do sistema</b>
+          <span class="pequeno">Ele consegue reemitir o acesso sem passar por aqui.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer class="adm-rodape">
+  <div class="adm-wrap">
+    <span>Portal de Custos e Transparência de Pernambuco</span>
+    <span>Dados: E-Fisco / SEFAZ-PE · IBGE · INEP</span>
+    <span><a href="index.html">Portal público</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

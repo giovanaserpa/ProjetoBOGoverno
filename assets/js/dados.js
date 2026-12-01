@@ -33,7 +33,7 @@ var DADOS = (function () {
     fonte: FONTE_PE,
     consultaEm: CONSULTA,
     etapas: [
-      { rotulo: "Fixada atualizada", valor: 66217680909.08, share: 100.00 },
+      { rotulo: "Dotação atualizada", valor: 66217680909.08, share: 100.00 },
       { rotulo: "Empenhada",         valor: 58621010853.57, share: 88.53 },
       { rotulo: "Liquidada",         valor: 49160448053.23, share: 74.24 },
       { rotulo: "Paga",              valor: 48182157565.08, share: 72.76 }

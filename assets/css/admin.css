@@ -56,7 +56,13 @@ body[data-admin]{
 .adm-topo__user a{ color:#fff; text-decoration:underline; }
 
 /* ---------- miolo ---------- */
-.adm-main{ flex:1; padding:var(--s6) 0 var(--s7); }
+.adm-main{
+  flex:1;
+  padding:var(--s6) 0 var(--s7);
+  /* body é flex: sem isto o min-width:auto do filho faz a página
+     inteira rolar na horizontal quando há tabela larga dentro. */
+  min-width:0;
+}
 .adm-wrap{ max-width:1180px; margin:0 auto; padding:0 var(--s4); }
 
 .adm-cabeca{ margin-bottom:var(--s5); }
@@ -328,4 +334,33 @@ body[data-admin]{
   .adm-abas ul{ gap:var(--s4); overflow-x:auto; }
   .adm-barra-dado i{ width:120px; }
   .adm-barra-dado em{ min-width:0; font-size:var(--fs-xs); }
+}
+
+/* alvos de toque: links soltos da área de administração ficavam
+   entre 15 e 20px de altura. WCAG 2.5.8 pede 24px. */
+.adm-topo__user a,
+.adm-rodape a,
+.adm-tabela td.acoes a,
+.adm-cabeca a,
+.adm-login__rodape a{
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+}
+#adm-exportar .acoes a{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:28px; min-width:44px;
+  padding:0 8px; margin-left:4px;
+  border:1px solid var(--line-strong); border-radius:var(--radius-sm);
+}
+#adm-exportar .acoes a:hover{ border-color:var(--navy-700); text-decoration:none; }
+.adm-topo__user a{ min-width:24px; justify-content:center; }
+
+/* No celular a tabela empurrava a página inteira para 483px.
+   A solução é um invólucro que role sozinho (.tabela-rolavel),
+   posto no HTML em volta de cada tabela — e então a tabela volta
+   a ser tabela, sem o display:block que quebrava o cabeçalho. */
+@media (max-width:720px){
+  .adm-tabela{ display:table; overflow:visible; min-width:560px; }
+  .tabela-rolavel{ overflow-x:auto; max-width:100%; }
 }

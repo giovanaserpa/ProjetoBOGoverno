@@ -676,14 +676,18 @@ button.card__link{
   border-radius:var(--radius);
   color:var(--text-muted);
   font-size:var(--fs-sm);
-  text-align:center;
+  /* era text-align:center. O resto do cartão — título, rótulos,
+     selects — é todo alinhado à esquerda, e essa única linha
+     centralizada fazia o bloco parecer torto. O estado
+     preenchido já era à esquerda, então centralizado também
+     provocava um salto do texto ao comparar. */
+  text-align:left;
 }
 /* estado preenchido: vira tabela de comparação */
 .comparador__result[data-estado="preenchido"]{
   border-style:solid;
   border-color:var(--line);
   background:var(--surface-sunken);
-  text-align:left;
   color:var(--text);
 }
 .comparacao{
@@ -3000,7 +3004,6 @@ body[data-sector] .site-nav__list a[aria-current="page"]{
 .custo-card[data-qualidade="aproximado"] .selo-qualidade{ color:var(--txt-cultura); }
 
 .card__selo--derivado{ color:var(--navy-700); }
-.card__selo--fase2{ color:var(--text-muted); }
 
 .custo-piloto{
   padding:var(--s4) var(--s5) var(--s5) !important;
@@ -3532,3 +3535,20 @@ body[data-modo="custo"] .section-band__modo{ color:#AFBDD6; }
 }
 .botao-link:hover{ background:var(--navy-800); color:#fff; text-decoration:none; }
 .botao-link:focus-visible{ outline:3px solid var(--navy-500); outline-offset:2px; }
+
+/* ---------- página de resultados da busca ---------- */
+.lista-busca{ list-style:none; margin:0; padding:0; }
+.lista-busca li{ border-bottom:1px solid var(--line); }
+.lista-busca li:last-child{ border-bottom:0; }
+.lista-busca a{
+  display:block; padding:12px 0; text-decoration:none;
+}
+.lista-busca a:hover .lista-busca__titulo{ text-decoration:underline; }
+.lista-busca__titulo{
+  display:block; font-size:var(--fs-body); font-weight:600;
+  color:var(--navy-700);           /* 8,61:1 sobre branco */
+}
+.lista-busca__desc{
+  display:block; font-size:var(--fs-sm); color:var(--text-muted);
+  margin-top:2px;
+}

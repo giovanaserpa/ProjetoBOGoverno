@@ -101,9 +101,9 @@
         '<div class="container site-nav__inner">' +
           '<ul class="site-nav__list">' + links + "</ul>" +
           '<div class="busca">' +
-            '<form class="site-search" role="search" onsubmit="return false;">' +
+            '<form class="site-search" role="search" action="busca.html" method="get">' +
               '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
-              '<input type="search" id="busca-campo" placeholder="Buscar no portal" aria-label="Buscar no portal"' +
+              '<input type="search" id="busca-campo" name="q" placeholder="Buscar no portal" aria-label="Buscar no portal"' +
                 ' role="combobox" aria-expanded="false" aria-controls="busca-saida" aria-autocomplete="list" autocomplete="off">' +
             "</form>" +
             '<ul class="busca__saida" id="busca-saida" role="listbox" hidden></ul>' +
@@ -152,21 +152,58 @@
       });
     });
 
-    DADOS.ranking.itens.forEach(function (i) {
+    // órgãos executores
+    DADOS.conjuntos.orgaos.itens.forEach(function (i) {
       indice.push({
         titulo: i.nome,
         desc: DADOS.moeda(i.valor) + " executados",
         href: "index.html",
-        termos: i.nome + " ranking despesa"
+        termos: i.nome + " orgao ranking despesa"
       });
     });
 
-    [["Custo e despesa", "A diferença entre o que saiu do caixa e o que custa manter o serviço"],
-     ["Lei de Acesso à Informação", "Como pedir um dado que não está publicado"],
-     ["Dados abertos", "Baixar as bases em CSV e JSON"]
-    ].forEach(function (t) {
-      indice.push({ titulo: t[0], desc: t[1], href: "#", termos: t[0] + " " + t[1] });
+    // os 185 municípios: antes ficavam de fora, e procurar
+    // "Petrolina" não devolvia nada
+    DADOS.conjuntos.municipios.itens.forEach(function (i) {
+      indice.push({
+        titulo: i.nome,
+        desc: DADOS.moeda(i.valor) + " recebidos · " + DADOS.inteiro(i.pop) + " habitantes",
+        href: "index.html#municipios",
+        termos: i.nome + " municipio cidade " + i.regiao + " transferencia habitante"
+      });
     });
+
+    // as consultas: quem procura "contratos" quer a consulta
+    [["Despesa por órgão", "Consulta · os 71 órgãos executores"],
+     ["Despesa por credor", "Consulta · quem recebeu do Estado"],
+     ["Contratos vigentes", "Consulta · contratos em vigor"],
+     ["Série histórica", "Consulta · 2008 a 2026"],
+     ["Custo por área", "Consulta · custo unitário de cada área"],
+     ["Custo por órgão", "Consulta · custo por órgão executor"],
+     ["Composição do custo", "Consulta · pessoal, custeio e investimento"],
+     ["O que falta apurar", "Consulta · as lacunas declaradas"]
+    ].forEach(function (c) {
+      indice.push({ titulo: c[0], desc: c[1], href: "index.html",
+                    termos: c[0] + " " + c[1] + " consulta tabela" });
+    });
+
+    // páginas de serviço
+    [["Fontes dos dados", "De onde vem cada número", "fontes.html"],
+     ["Acessibilidade", "Recursos, atalhos e como relatar uma barreira", "acessibilidade.html"],
+     ["Mapa do site", "Todas as páginas e consultas", "mapa-do-site.html"]
+    ].forEach(function (t) {
+      indice.push({ titulo: t[0], desc: t[1], href: t[2], termos: t[0] + " " + t[1] });
+    });
+
+    [["Custo e despesa", "A diferença entre o que saiu do caixa e o que custa manter o serviço", "index.html"],
+     ["Lei de Acesso à Informação", "Como pedir um dado que não está publicado", "index.html"],
+     ["Dados abertos", "Baixar as bases em CSV e JSON", "fontes.html"]
+    ].forEach(function (t) {
+      indice.push({ titulo: t[0], desc: t[1], href: t[2], termos: t[0] + " " + t[1] });
+    });
+
+    // o índice vai para a página de resultados, que é outra tela
+    window.__INDICE_BUSCA = indice;
 
     function limpar(x) {
       return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -227,9 +264,10 @@
           '<section class="rodape-dados" id="rodape-dados">' +
             "<h2>De onde vem cada número</h2>" +
             '<dl class="rodape-fontes">' +
-              "<dt>Execução, receita e funções</dt>" +
-                "<dd>Painéis do Portal da Transparência de PE, que puxa do <b>E-Fisco</b> " +
-                  "da Secretaria da Fazenda. Consulta em " + e.consultaEm + ".</dd>" +
+              "<dt>Execução orçamentária, receitas e funções</dt>" +
+                "<dd>Dados extraídos dos painéis do Portal da Transparência do Estado de " +
+                  "Pernambuco, alimentados pelo sistema <b>E-Fisco</b>, da Secretaria da " +
+                  "Fazenda. Consulta realizada em " + e.consultaEm + ".</dd>" +
               "<dt>População e regiões</dt>" +
                 "<dd>IBGE, Censo 2022. " + DADOS.inteiro(m.populacaoTotal) +
                   " habitantes em " + m.itens.length + " municípios.</dd>" +
@@ -238,15 +276,18 @@
                   "estão zeradas em todos os anos</b> — só o IPVA tem valor. " +
                   "Publicamos o que está publicado, com esta ressalva.</dd>" +
             "</dl>" +
-            '<p class="site-footer__aviso">Nenhum número deste portal é inventado. O que ' +
-              "não vem de fonte oficial é cálculo nosso, marcado como estimativa e com a " +
-              "conta aberta em 'Como calculamos'.</p>" +
+            '<p class="site-footer__aviso">Nenhum dado numérico apresentado neste portal ' +
+              "é fictício. As informações que não são provenientes de fontes oficiais " +
+              "correspondem a cálculos próprios, devidamente identificados como " +
+              "estimativas, com metodologia e memória de cálculo disponíveis na seção " +
+              "“Como calculamos”.</p>" +
           "</section>" +
 
           "<section>" +
-            "<h2>Baixar os dados</h2>" +
-            '<p class="rodape-intro">Os mesmos números desta página, sem precisar ' +
-              "raspar a tela.</p>" +
+            "<h2>Download dos dados</h2>" +
+            '<p class="rodape-intro">Faça o download dos dados apresentados nesta página ' +
+              "em formato acessível, sem a necessidade de realizar extração manual das " +
+              "informações diretamente da tela.</p>" +
             '<ul class="rodape-lista">' +
               '<li><a href="#" data-baixar="municipios" data-formato="csv">' +
                 '<span class="rodape-tag">CSV</span>' +
@@ -284,10 +325,11 @@
           "</section>" +
 
           '<section class="rodape-sic">' +
-            "<h2>Não achou o dado?</h2>" +
-            "<p>Peça pelo Serviço de Informação ao Cidadão. O pedido não precisa de " +
-              "justificativa, e o órgão tem <b>20 dias</b> para responder, prorrogáveis " +
-              "por mais 10 com justificativa.</p>" +
+            "<h2>Não localizou a informação desejada?</h2>" +
+            "<p>Solicite-a por meio do Serviço de Informação ao Cidadão (SIC). Não é " +
+              "necessário apresentar justificativa para realizar o pedido. O órgão " +
+              "responsável dispõe de <b>20 dias</b> para fornecer uma resposta, prazo que " +
+              "poderá ser prorrogado por mais 10 dias, mediante justificativa.</p>" +
             '<a class="site-footer__acao" href="https://ouve.pe.gov.br/modalidades/2/tipos_atendimentos" ' +
               'target="_blank" rel="noopener">Abrir um pedido no Ouve.PE</a>' +
 
@@ -460,7 +502,7 @@
           "</div>" +
 
           '<div class="caminho">' +
-            '<p class="caminho__titulo">O caminho do dinheiro ao longo do ano</p>' +
+            '<p class="caminho__titulo">O caminho da despesa ao longo do ano</p>' +
             '<div class="execucao__trilha">' + etapas + "</div>" +
             '<p class="execucao__legenda">' +
               '<b data-termo="fixado">Fixado</b> é o teto autorizado. ' +
@@ -1253,12 +1295,14 @@
       '<section class="card">' +
         '<div class="card__header">' +
           '<h2 class="card__title">Municípios</h2>' +
-          '<span class="card__selo card__selo--fase2">extensão · fase 2</span>' +
         "</div>" +
+        // o aviso aqui não é de escopo de projeto, que é assunto
+        // da squad: é o que o leitor precisa para não confundir
+        // repasse do Estado com gasto da prefeitura.
         '<p class="custo-intro">Os ' + DADOS.inteiro(base.length) + " municípios de " +
-          "Pernambuco nas duas leituras: o que cada um recebeu do Estado, e o mesmo " +
-          "valor dividido pela população. Fica fora do escopo do MVP — o cliente " +
-          "declarou não ter autoridade sobre dado de prefeitura —, mas a base já existe.</p>" +
+          "Pernambuco nas duas leituras: o que cada um recebeu do Estado em " +
+          "transferências, e esse mesmo valor dividido pela população. Não é o " +
+          "gasto da prefeitura — é o dinheiro que o Governo do Estado repassou a ela.</p>" +
 
         '<div class="dois-rankings">' +
           coluna("despesa", "Despesa", "Por valor recebido", porTotal) +

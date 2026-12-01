@@ -45,7 +45,7 @@
   // nome curto, uma pergunta sobre UM município parece citar dois
   // e vira pedido de comparação.
   function municipiosCitados(texto) {
-    var achados = DADOS.ranking.itens.filter(function (i) {
+    var achados = MUNICIPIOS.filter(function (i) {
       return texto.indexOf(normalizar(i.nome)) !== -1;
     });
     return achados.filter(function (a) {
@@ -56,6 +56,15 @@
       });
     });
   }
+
+  /* DADOS.ranking muda de escopo conforme a página — na inicial
+     ele traz os 71 órgãos, não os 185 municípios. O assistente
+     foi escrito quando ranking era sempre município, e por isso
+     respondia "Petrolina" com "não sei" e rotulava a lista de
+     órgãos como "transferência por município". Aqui cada pergunta
+     passa a usar a lista que lhe corresponde, em qualquer página. */
+  var MUNICIPIOS = DADOS.conjuntos.municipios.itens;
+  var ORGAOS = DADOS.conjuntos.orgaos.itens;
 
   // selo de procedência para os blocos que passaram a ser reais
   var FONTE_OFICIAL =
@@ -82,7 +91,7 @@
       id: "saudacao",
       termos: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "e ai"],
       resposta: function () {
-        return "Oi. Eu respondo sobre as despesas do Estado de Pernambuco com os números que estão neste portal. Pode perguntar à vontade.";
+        return "Oi. Eu respondo sobre as despesas e os custos do Estado de Pernambuco com os números que estão neste portal. Pode perguntar à vontade.";
       }
     },
     {
@@ -186,6 +195,43 @@
       }
     },
     {
+      // A pergunta-bandeira do projeto não tinha resposta: o
+      // portal publica R$ 16.392 por aluno e o CAPI dizia não
+      // saber. Mesma coisa para o custo por escola.
+      id: "custo_aluno",
+      termos: ["por aluno", "custo do aluno", "custa um aluno", "custa cada aluno",
+               "aluno custa", "por estudante", "custa um estudante", "por matricula"],
+      prioridade: 5,
+      resposta: function () {
+        var den = DADOS.custos.denominadores.alunosRedeEstadual;
+        var ed = DADOS.areas.itens.filter(function (a) { return a.chave === "educacao"; })[0];
+        if (!ed || !den) return null;
+        return "Um estudante da rede estadual custa cerca de " +
+          DADOS.moeda(ed.liquidada / den.valor) + " por ano.\n\n" +
+          "A conta é " + DADOS.moeda(ed.liquidada) + " liquidados na função Educação em " +
+          DADOS.execucao.exercicio + ", divididos por " + DADOS.inteiro(den.valor) +
+          " matrículas.\n\nEsse número é uma estimativa, não uma apuração: o denominador " +
+          "ainda é aproximado. " + den.fonte + ". A memória de cálculo está em " +
+          "\"Como calculamos\".\n\n" + FONTE_OFICIAL;
+      }
+    },
+    {
+      id: "custo_escola",
+      termos: ["por escola", "custa uma escola", "custa cada escola", "escola custa",
+               "por unidade escolar"],
+      prioridade: 5,
+      resposta: function () {
+        var den = DADOS.custos.denominadores.escolasRedeEstadual;
+        var ed = DADOS.areas.itens.filter(function (a) { return a.chave === "educacao"; })[0];
+        if (!ed || !den) return null;
+        return "Uma unidade da rede estadual custa cerca de " +
+          DADOS.moeda(ed.liquidada / den.valor) + " por ano.\n\n" +
+          DADOS.moeda(ed.liquidada) + " liquidados na função Educação, divididos por " +
+          DADOS.inteiro(den.valor) + " unidades.\n\nTambém é estimativa: " + den.fonte +
+          ".\n\n" + FONTE_OFICIAL;
+      }
+    },
+    {
       id: "custo_despesa",
       termos: ["custo", "custos", "custo e despesa", "diferenca custo"],
       resposta: function () {
@@ -197,22 +243,28 @@
     {
       id: "ranking",
       termos: ["ranking", "maior", "quem mais", "lista de municipios", "primeiro lugar", "top"],
-      resposta: function () {
-        var itens = DADOS.ranking.itens;
+      resposta: function (texto) {
+        // "qual o maior órgão?" e "qual o maior município?" são
+        // duas perguntas; antes as duas devolviam a mesma lista,
+        // com o rótulo da outra.
+        var querOrgao = /orgao|secretaria|autarquia|fundo|executa/.test(texto);
+        var itens = querOrgao ? ORGAOS : MUNICIPIOS;
         var linhas = itens.slice(0, 10).map(function (i, n) {
           return (n + 1) + ". " + i.nome + " — " + DADOS.moeda(i.valor);
         }).join("\n");
-        return "Transferência do Estado por município, " + DADOS.execucao.exercicio +
+        return (querOrgao
+            ? "Despesa liquidada por órgão, "
+            : "Transferência do Estado por município, ") + DADOS.execucao.exercicio +
           " (10 primeiros de " + DADOS.inteiro(itens.length) + "):\n\n" + linhas +
-          "\n\n" + FONTE_MUNICIPIO;
+          "\n\n" + (querOrgao ? FONTE_OFICIAL : FONTE_MUNICIPIO);
       }
     },
     {
       id: "menor_ranking",
-      termos: ["menor", "quem menos", "ultimo lugar", "ultimos", "menores"],
+      termos: ["menor", "quem menos", "recebe menos", "recebem menos", "menos dinheiro", "ultimo lugar", "ultimos", "menores"],
       prioridade: 3,
       resposta: function () {
-        var itens = DADOS.ranking.itens;
+        var itens = MUNICIPIOS;
         var fim = itens.slice(-5).reverse();
         var linhas = fim.map(function (i) {
           return i.nome + " — " + DADOS.moeda(i.valor) + " (" + DADOS.inteiro(i.pop) + " hab)";
@@ -285,7 +337,7 @@
       termos: ["compar", "versus", " vs ", "contra"],
       prioridade: 4,
       resposta: function (texto) {
-        var itens = DADOS.ranking.itens;
+        var itens = MUNICIPIOS;
         var achados = municipiosCitados(texto);
 
         if (achados.length >= 2) {
@@ -323,10 +375,10 @@
       // os termos são os 185 nomes, gerados do próprio dado. antes
       // eram cinco nomes escritos à mão, e qualquer município fora
       // da lista caía no fallback.
-      termos: DADOS.ranking.itens.map(function (i) { return normalizar(i.nome); }),
+      termos: MUNICIPIOS.map(function (i) { return normalizar(i.nome); }),
       prioridade: 3,
       resposta: function (texto) {
-        var itens = DADOS.ranking.itens;
+        var itens = MUNICIPIOS;
 
         // dois municípios citados é pedido de comparação: passa a vez
         var citados = municipiosCitados(texto);
@@ -457,7 +509,15 @@
     INTENCOES.forEach(function (intencao) {
       var peso = 0;
       intencao.termos.forEach(function (termo) {
-        if (t.indexOf(normalizar(termo)) !== -1) peso += normalizar(termo).length;
+        var alvo = normalizar(termo);
+        // Termo curto casava no meio de outra palavra: "escola"
+        // contém "ola" e por isso "quanto custa uma escola?" era
+        // respondida como saudação. De 4 letras para baixo, o
+        // termo só vale se estiver inteiro.
+        var achou = alvo.length <= 4
+          ? new RegExp("(^|[^a-z0-9])" + alvo + "($|[^a-z0-9])").test(t)
+          : t.indexOf(alvo) !== -1;
+        if (achou) peso += alvo.length;
       });
       if (peso === 0) return;
       if (intencao.exige) {
